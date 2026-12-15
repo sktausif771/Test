@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#00e6b8">
+    <title>MASTER OWNER PANEL | MVX STORE</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           GLOBAL & SIDEBAR STYLES
+           ========================================================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; touch-action: manipulation; }
+        html, body { max-width: 100vw; overflow-x: hidden; }
+
+        :root {
+            --primary: #00e6b8; --primary-dim: rgba(0, 230, 184, 0.15);
+            --danger: #ff003c; --warning: #ffd700; --gold: #ffd700;
+            --bg-void: #000000; --bg-card: #0c101a; --bg-input: #1a1f2c;
+            --text-primary: #ffffff; --text-muted: #9ca3af;
+            --glass-bg: rgba(8, 11, 18, 0.8); --glass-border: 1px solid rgba(0, 230, 184, 0.2);
+            --font-head: 'Orbitron', sans-serif; --font-body: 'Space Grotesk', sans-serif;
+        }
+
+        body { background: var(--bg-void); color: var(--text-primary); font-family: var(--font-body); display: flex; height: 100vh; overflow: hidden; }
+
+        .sidebar { width: 260px; background: #080b12; height: 100%; padding: 20px; border-right: 1px solid #333; transition: 0.3s; z-index: 1000; position: relative; flex-shrink: 0; overflow-y: auto; }
+        .brand { font-family: var(--font-head); font-size: 20px; color: var(--gold); margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
+        .close-btn { display: none; color: white; cursor: pointer; font-size: 24px; }
+        
+        .menu-label { color: var(--text-muted); font-size: 11px; margin-bottom: 10px; font-weight: bold; letter-spacing: 1px; font-family: sans-serif; }
+        .menu-item { padding: 12px 15px; margin-bottom: 10px; border-radius: 8px; cursor: pointer; transition: 0.3s; color: var(--text-muted); display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.9rem;}
+        .menu-item:hover, .menu-item.active { background: rgba(255, 215, 0, 0.1); color: var(--gold); border-left: 3px solid var(--gold); }
+        .menu-item i { width: 20px; text-align: center; font-size: 1.1rem; }
+
+        .main-content { flex: 1; position: relative; height: 100%; overflow: hidden; display: flex; flex-direction: column; width: calc(100% - 260px); }
+        .mobile-header { display: none; padding: 15px 20px; background: var(--bg-card); border-bottom: 1px solid #333; align-items: center; gap: 15px; flex-shrink: 0; }
+        .hamburger { font-size: 24px; color: var(--gold); cursor: pointer; }
+
+        .tab-content { padding: 20px; height: 100%; overflow-y: auto; display: none; width: 100%; }
+        .active-tab { display: block !important; }
+        
+        .toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; }
+        .toast { background: var(--bg-input); border-left: 4px solid var(--primary); padding: 15px 20px; margin-bottom: 10px; border-radius: 8px; display: flex; gap: 10px; align-items: center; color: #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+
+        /* ==========================================================================
+           TAB 1: WEBSITE ADMIN
+           ========================================================================== */
+        .card { background: var(--bg-card); border: var(--glass-border); border-radius: 16px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 100%; margin-bottom: 20px; }
+        .card-title { font-family: var(--font-head); color: var(--primary); margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; width: 100%; }
+        #formTitleText { flex: 1; min-width: 0; word-break: break-word; line-height: 1.4; display: block; font-size: 1.3rem;}
+
+        .upload-engine-box { background: rgba(0, 230, 184, 0.05); border: 1px solid rgba(0, 230, 184, 0.3); border-radius: 12px; padding: 20px; margin-bottom: 25px; display: flex; align-items: center; gap: 20px; box-shadow: inset 0 0 20px rgba(0,0,0,0.5); transition: 0.3s; }
+        .upload-engine-box:hover { border-color: var(--primary); background: rgba(0, 230, 184, 0.1); }
+        .upload-engine-icon { font-size: 2.5rem; color: var(--primary); text-shadow: 0 0 15px var(--primary-dim); }
+        .upload-engine-info { flex: 1; }
+        .upload-engine-info h4 { color: var(--text-primary); margin-bottom: 5px; font-family: var(--font-head); font-size: 1.1rem; }
+        .upload-engine-info p { color: var(--text-muted); font-size: 0.85rem; margin: 0; line-height: 1.4; }
+        .upload-engine-select { background: var(--bg-input); border: 2px solid var(--primary); color: var(--primary); padding: 12px 15px; border-radius: 8px; font-weight: bold; outline: none; cursor: pointer; font-family: var(--font-body); font-size: 1rem; transition: 0.3s; }
+
+        .form-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-bottom: 15px; width: 100%; }
+        .form-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 15px; width: 100%; }
+        .form-group { display: flex; flex-direction: column; width: 100%; max-width: 100%; }
+        label { margin-bottom: 8px; color: var(--text-muted); font-size: 0.9rem; font-weight: 600; }
+        input, select, textarea { width: 100%; height: 45px; background: var(--bg-input); border: 1px solid #333; color: #fff; padding: 0 15px; border-radius: 8px; font-family: var(--font-body); outline: none; transition: 0.3s; font-size: 16px !important; }
+        textarea { height: auto; min-height: 100px; padding: 15px; resize: vertical; }
+        input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+
+        .img-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 15px; width: 100%; }
+        .img-upload-box { background: var(--bg-input); border: 2px dashed #333; border-radius: 12px; padding: 20px; text-align: center; cursor: pointer; transition: 0.3s; position: relative; overflow: hidden; height: 150px; display: flex; flex-direction: column; justify-content: center; }
+        .img-upload-box:hover { border-color: var(--primary); }
+        .img-upload-box img { max-width: 100%; max-height: 100%; border-radius: 8px; display: none; margin: 0 auto; object-fit: contain; }
+        .img-upload-box .placeholder { color: var(--text-muted); font-size: 0.9rem; }
+        .img-upload-box input[type="file"] { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+        .preview-list { display: flex; gap: 10px; overflow-x: auto; margin-top: 10px; padding-bottom: 10px; width: 100%; }
+        .preview-item { position: relative; width: 80px; height: 120px; flex-shrink: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--primary); }
+        .preview-item img { width: 100%; height: 100%; object-fit: cover; }
+        .preview-item .remove-btn { position: absolute; top: 5px; right: 5px; background: red; color: white; border: none; border-radius: 50%; width: 20px; height: 20px; cursor: pointer; font-size: 12px; font-weight: bold; }
+
+        .extra-link-row { display: grid; grid-template-columns: 1fr 2fr auto; gap: 10px; margin-bottom: 10px; width: 100%; }
+        .btn-add-link { background: var(--primary-dim); border: 1px dashed var(--primary); color: var(--primary); width: 100%; height: 45px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+        .btn-submit { width: 100%; height: 55px; background: var(--primary); color: #000; font-family: var(--font-head); font-size: 1.2rem; font-weight: 700; border: none; border-radius: 12px; cursor: pointer; margin-top: 20px; transition: 0.3s; }
+        .btn-submit:hover { box-shadow: 0 0 20px var(--primary-dim); transform: translateY(-2px); }
+
+        .update-box { background: rgba(255, 215, 0, 0.1); border-left: 4px solid var(--gold); padding: 15px; border-radius: 8px; margin-top: 15px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .update-box input { width: 18px; height: 18px; cursor: pointer; flex-shrink: 0;}
+        .update-box label { color: var(--gold); font-weight: bold; cursor: pointer; font-size: 0.95rem; }
+
+        .table-responsive { width: 100%; overflow-x: auto; margin-top: 15px; border-radius: 8px; border: 1px solid #333; }
+        table { width: 100%; border-collapse: collapse; text-align: left; background: var(--bg-input); }
+        th, td { padding: 12px 15px; border-bottom: 1px solid #333; white-space: nowrap; }
+        th { background: rgba(0,0,0,0.5); color: var(--primary); font-family: var(--font-head); font-size: 0.9rem; }
+        td { font-size: 0.95rem; }
+        
+        .app-title-wrapper { display: flex; align-items: center; gap: 10px; max-width: 250px; }
+        .app-title-wrapper img { width: 35px; height: 35px; border-radius: 8px; object-fit: cover; flex-shrink: 0; border: 1px solid #333; background: var(--bg-card); }
+        .app-title-text { font-weight: bold; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; width: 100%; }
+
+        .status-badge { padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
+        .status-active { background: rgba(0, 230, 184, 0.2); color: var(--primary); }
+        .status-hidden { background: rgba(255, 0, 60, 0.2); color: var(--danger); }
+
+        .action-btns { display: flex; gap: 8px; }
+        .act-btn { width: 32px; height: 32px; border-radius: 6px; border: none; cursor: pointer; color: #fff; display: flex; justify-content: center; align-items: center; transition: 0.2s; }
+        .act-edit { background: var(--primary); color: #000; }
+        .act-hide { background: var(--warning); color: #000; }
+        .act-del { background: var(--danger); }
+        .act-btn:hover { transform: scale(1.1); }
+
+        /* ==========================================================================
+           TAB 2, 3, 4, 5, 6: CLEAN PANELS (LUA, TM, UPDATE, SETTINGS, LIBRARY)
+           ========================================================================== */
+        .clean-card { background: var(--bg-card); border: 1px solid #333; border-radius: 12px; padding: 25px; margin-bottom: 20px; }
+        .clean-title { color: var(--gold); font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; margin-bottom: 20px; font-weight: 700; border-bottom: 1px dashed #333; padding-bottom: 10px;}
+        .clean-btn { padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: 'Rajdhani'; transition: 0.3s; background: var(--gold); color: #000; display: inline-flex; align-items: center; gap: 5px;}
+        
+        .tm-card { background: #f4f7f6; color: #000; border-radius: 12px; padding: 20px; font-family: Arial, sans-serif; }
+        .tm-title { font-size: 20px; font-weight: 900; color: #000; margin-bottom: 5px;}
+        .tm-table-box { flex: 1; overflow-y: auto; overflow-x: auto; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-top: 15px; }
+        .tm-table { width: 100%; border-collapse: collapse; background: #fff; }
+        .tm-table th { background: #f0f0f0; color: #000 !important; font-family: Arial, sans-serif; font-size: 12px; padding: 12px 10px; border-bottom: 2px solid #ddd; position: sticky; top: 0; z-index: 10; text-align: left; }
+        .tm-table td { padding: 12px 10px; border-bottom: 1px solid #eee; color: #000 !important; font-size: 14px; text-align: left; background: #fff; }
+        
+        .switch-container { display: flex; justify-content: space-between; align-items: center; background: var(--bg-input); padding: 15px; border-radius: 8px; border: 1px solid #333; margin-bottom: 15px; }
+        
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; z-index: 3000; backdrop-filter: blur(5px); }
+        .modal-box { background: var(--bg-card); width: 90%; max-width: 400px; padding: 25px; border-radius: 12px; border: 1px solid var(--gold); box-shadow: 0 0 30px rgba(255, 215, 0, 0.2); }
+
+        .lib-settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px;}
+        .lib-input-group label { color: var(--primary); }
+
+        /* Devices Dropdown Custom Style */
+        details summary::-webkit-details-marker { display:none; }
+        details summary { list-style: none; outline: none; }
+
+        @media (max-width: 768px) {
+            .sidebar { position: fixed; left: -260px; }
+            .sidebar.active { left: 0; }
+            .mobile-header { display: flex; }
+            .close-btn { display: block; }
+            .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: none; z-index: 999; }
+            .overlay.active { display: block; }
+            .upload-engine-box { flex-direction: column; align-items: flex-start; }
+            .upload-engine-icon { display: none; }
+            .form-grid-2, .form-grid-3, .img-grid, .lib-settings-grid { grid-template-columns: 1fr; }
+            .extra-link-row { display: flex; flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            MVX <span>OWNER</span>
+            <i class="fas fa-times close-btn" onclick="toggleSidebar()"></i>
+        </div>
+        
+        <nav>
+            <div class="menu-label">STORE MANAGEMENT</div>
+            <div class="menu-item active" onclick="showTab('website-tab')" id="nav-website-tab">
+                <i class="fas fa-satellite-dish"></i> WEBSITE ADMIN
+            </div>
+            
+            <div class="menu-label" style="margin-top: 20px;">OWNER PANELS</div>
+            <div class="menu-item" onclick="showTab('lua-tab')" id="nav-lua-tab">
+                <i class="fas fa-key"></i> MASTER LUA
+            </div>
+            <div class="menu-item" onclick="showTab('tm-tab')" id="nav-tm-tab">
+                <i class="fas fa-shield-alt"></i> MASTER TM
+            </div>
+            
+            <div class="menu-label" style="margin-top: 20px;">LIBRARY PANELS (C++)</div>
+            <div class="menu-item" onclick="showTab('library-keys-tab')" id="nav-library-keys-tab">
+                <i class="fas fa-key" style="color: var(--primary);"></i> MASTER LIBRARY KEYS
+            </div>
+            <div class="menu-item" onclick="showTab('library-update-tab')" id="nav-library-update-tab">
+                <i class="fas fa-server" style="color: #ff9900;"></i> LIBRARY UPDATE
+            </div>
+            <div class="menu-item" onclick="showTab('library-limit-tab')" id="nav-library-limit-tab">
+                <i class="fas fa-cloud" style="color: #00ccff;"></i> LIB LIMIT CONTROLLER
+            </div>
+            
+            <div class="menu-label" style="margin-top: 20px;">SYSTEM SETTINGS</div>
+            <div class="menu-item" onclick="showTab('app-update-tab')" id="nav-app-update-tab">
+                <i class="fas fa-sync-alt"></i> APP UPDATE (APK)
+            </div>
+            <div class="menu-item" onclick="showTab('settings-tab')" id="nav-settings-tab">
+                <i class="fas fa-cogs"></i> MASTER SETTINGS
+            </div>
+            
+            <hr style="border-color: var(--border); margin: 20px 0;">
+            <div class="menu-item" onclick="logoutAdmin()" style="color: var(--danger);">
+                <i class="fas fa-sign-out-alt"></i> EXIT ADMIN
+            </div>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        
+        <div class="mobile-header">
+            <i class="fas fa-bars hamburger" onclick="toggleSidebar()"></i>
+            <span style="font-family: var(--font-head); font-weight: bold; color: var(--gold);">OWNER DASHBOARD</span>
+        </div>
+        <div class="toast-container" id="toastContainer"></div>
+
+        <div id="website-tab" class="tab-content active-tab">
+            <div class="card" id="formCard">
+                <h2 class="card-title">
+                    <span id="formTitleText"><i class="fas fa-upload"></i> UPLOAD NEW APP</span>
+                    <button id="cancelEditBtn" style="display:none; background:var(--danger); color:#fff; border:none; padding:8px 15px; border-radius:8px; cursor:pointer;" onclick="cancelEdit()"><i class="fas fa-times"></i> Cancel Edit</button>
+                </h2>
+
+                <div class="upload-engine-box">
+                    <i class="fas fa-server upload-engine-icon"></i>
+                    <div class="upload-engine-info">
+                        <h4>IMAGE UPLOAD ENGINE</h4>
+                        <p>Select the method for <strong style="color:var(--primary)">ALL</strong> image uploads below.</p>
+                    </div>
+                    <select id="uploadMethod" class="upload-engine-select">
+                        <option value="imgbb">⚡ ImgBB API (Fast - New Method)</option>
+                        <option value="base64">💾 Base64 (Legacy - Old Method)</option>
+                    </select>
+                </div>
+                
+                <form id="uploadForm" onsubmit="submitApp(event)">
+                    <input type="hidden" id="editAppId" value="">
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label>App / Game Name *</label>
+                            <input type="text" id="appName" required placeholder="Enter App Name">
+                        </div>
+                        <div class="form-group">
+                            <label>Version</label>
+                            <input type="text" id="version" placeholder="Enter Version">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label>Size</label>
+                            <input type="text" id="size" placeholder="Enter File Size">
+                        </div>
+                        <div class="form-group">
+                            <label>Category *</label>
+                            <select id="category" required>
+                                <option value="Free Fire">Free Fire</option>
+                                <option value="PUBG">PUBG</option>
+                                <option value="Blood Strike">Blood Strike</option>
+                                <option value="Tools">Tools</option>
+                                <option value="Other Game">Others</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Access Type *</label>
+                            <select id="accessType" required>
+                                <option value="Free">Free</option>
+                                <option value="Premium">Premium</option>
+                                <option value="Paid">Paid</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <h3 style="margin: 20px 0 10px; color: var(--primary); font-size: 1rem;">MEDIA UPLOADS</h3>
+                    <div class="img-grid">
+                        <div class="form-group">
+                            <label>Thumbnail / Banner (16:9) *</label>
+                            <div class="img-upload-box">
+                                <div class="placeholder" id="bannerText"><i class="fas fa-image fa-2x"></i><br>Select Banner</div>
+                                <img id="bannerPreview">
+                                <input type="file" accept="image/*" id="bannerInput" onchange="processImage(this, 'bannerPreview', 'bannerText', 'bannerValue')">
+                                <input type="hidden" id="bannerValue" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>App Logo (1:1) *</label>
+                            <div class="img-upload-box">
+                                <div class="placeholder" id="logoText"><i class="fas fa-icons fa-2x"></i><br>Select Logo</div>
+                                <img id="logoPreview">
+                                <input type="file" accept="image/*" id="logoInput" onchange="processImage(this, 'logoPreview', 'logoText', 'logoValue')">
+                                <input type="hidden" id="logoValue" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preview Screenshots (Max 5 Images)</label>
+                        <div class="img-upload-box" style="height: auto; padding: 10px;">
+                            <span style="color: var(--text-muted);"><i class="fas fa-images"></i> Click to add screenshots</span>
+                            <input type="file" accept="image/*" multiple onchange="processMultipleImages(this)">
+                        </div>
+                        <div class="preview-list" id="screenshotContainer"></div>
+                    </div>
+
+                    <h3 style="margin: 20px 0 10px; color: var(--primary); font-size: 1rem;">DOWNLOAD & SECURITY</h3>
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label>Direct Download Link *</label>
+                        <input type="url" id="downloadUrl" required placeholder="Paste Download Link Here">
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label>Password (Leave empty if none)</label>
+                            <input type="text" id="password" placeholder="Enter Password">
+                        </div>
+                        <div class="form-group">
+                            <label>Password Video URL (YouTube)</label>
+                            <input type="url" id="videoUrl" placeholder="Paste YouTube Link">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label>Extra Links</label>
+                        <div id="extraLinksContainer"></div>
+                        <button type="button" class="btn-add-link" onclick="addExtraLink()"><i class="fas fa-plus"></i> Add Extra Link</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="description" placeholder="Write app features..."></textarea>
+                    </div>
+
+                    <div class="update-box" id="updateGroup" style="display: none;">
+                        <input type="checkbox" id="isAppUpdate">
+                        <label for="isAppUpdate">Mark as LATEST UPDATE (Adds 3-Days Badge & Moves to Top)</label>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submitBtn"><i class="fas fa-cloud-upload-alt"></i> PUBLISH TO STORE</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-server"></i> MANAGE UPLOADED APPS</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>App / Logo</th>
+                                <th>Category</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appsTableBody">
+                            <tr><td colspan="5" style="text-align:center;">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="library-keys-tab" class="tab-content">
+            <div class="clean-card" style="border-top: 4px solid var(--primary);">
+                <h2 class="clean-title" style="color: var(--primary);"><i class="fas fa-key"></i> Generate VIP Library Key</h2>
+                <div class="lib-settings-grid">
+                    <div class="form-group lib-input-group">
+                        <label>Client Name</label>
+                        <input type="text" id="libUserName" placeholder="e.g. Rahul/Tausif">
+                    </div>
+                    <div class="form-group lib-input-group">
+                        <label>Duration Time</label>
+                        <input type="number" id="libTimeValue" value="24" min="1">
+                    </div>
+                    <div class="form-group lib-input-group">
+                        <label>Format</label>
+                        <select id="libTimeFormat">
+                            <option value="hours">Hours</option>
+                            <option value="days">Days</option>
+                        </select>
+                    </div>
+                    <div class="form-group lib-input-group">
+                        <label>Device Limit</label>
+                        <input type="number" id="libDeviceLimit" value="1" min="1">
+                    </div>
+                </div>
+                <button class="btn-submit" style="margin-top: 0; background: var(--primary);" onclick="generateLibraryVIPKey()"><i class="fas fa-plus"></i> GENERATE MASTER KEY</button>
+                <div id="libResultBox" style="display: none; margin-top: 15px; display: flex; gap: 10px;">
+                    <input type="text" id="libGeneratedKey" readonly style="flex: 1; text-align: center; color: var(--primary); font-weight: bold; letter-spacing: 2px;">
+                    <button class="clean-btn" style="background: #333; color: #fff;" onclick="copyLibraryKey()"><i class="fas fa-copy"></i> Copy</button>
+                </div>
+            </div>
+
+            <div class="clean-card" style="border-top: 4px solid var(--gold);">
+                <h2 class="clean-title"><i class="fas fa-crown"></i> VIP / PAID Keys</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Key & Client</th>
+                                <th>Status & Limit</th>
+                                <th>Logged Devices</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="libVipKeysTableBody">
+                            <tr><td colspan="4" style="text-align: center;">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="clean-card" style="border-top: 4px solid #00ff88;">
+                <h2 class="clean-title" style="color: #00ff88;"><i class="fas fa-gift"></i> Free Trial Keys</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Key & User / Email</th>
+                                <th>Status & Limit</th>
+                                <th>Logged Devices (Click to view)</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="libFreeKeysTableBody">
+                            <tr><td colspan="4" style="text-align: center;">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="library-update-tab" class="tab-content">
+            <div class="clean-card" style="border-top: 4px solid #ff9900;">
+                <h2 class="clean-title" style="color: #ff9900;"><i class="fas fa-server"></i> App Server & Links Settings</h2>
+                <div class="lib-settings-grid">
+                    <div class="form-group">
+                        <label>Live Version</label>
+                        <input type="text" id="libLiveVersion" placeholder="e.g. 1.0">
+                    </div>
+                    <div class="form-group">
+                        <label>Beta Version</label>
+                        <input type="text" id="libBetaVersion" placeholder="e.g. 1.1">
+                    </div>
+                    <div class="form-group">
+                        <label style="color: #ff3333;">Maintenance Mode (Block)</label>
+                        <select id="libIsMaintenance">
+                            <option value="false">OFF (Running)</option>
+                            <option value="true">ON (Blocked)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Block Message</label>
+                        <input type="text" id="libMaintenanceMsg" placeholder="e.g. Server is updating...">
+                    </div>
+                </div>
+                <div class="lib-settings-grid">
+                    <div class="form-group"><label>Update Link</label><input type="text" id="libUpdateLink"></div>
+                    <div class="form-group"><label>Free Key Link</label><input type="text" id="libFreeLink"></div>
+                    <div class="form-group"><label>Paid Key Link</label><input type="text" id="libPaidLink"></div>
+                    <div class="form-group"><label>Setup Video Link</label><input type="text" id="libVideoLink"></div>
+                </div>
+                <button class="btn-submit" style="margin-top: 0; background: #ff9900; color: #000;" onclick="saveLibrarySettings()"><i class="fas fa-save"></i> SAVE APP SETTINGS</button>
+            </div>
+        </div>
+
+        <div id="library-limit-tab" class="tab-content">
+            <div class="clean-card" style="border-top: 4px solid #00ccff;">
+                <h2 class="clean-title" style="color: #00ccff;"><i class="fas fa-cloud"></i> Cloud Feature Control</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Control which features are available to Free and VIP Users in the C++ Library Mod.</p>
+                
+                <h3 style="color: #00ccff; margin-bottom: 15px;"><i class="fas fa-user"></i> Free User Controls</h3>
+                <div class="lib-settings-grid">
+                    <div class="form-group">
+                        <label>Free Aimbot FOV</label>
+                        <input type="number" id="libFreeFov" value="120">
+                    </div>
+                    <div class="form-group">
+                        <label>Speed Hack</label>
+                        <select id="libFreeSpeedHack">
+                            <option value="false">OFF (Disabled)</option>
+                            <option value="true">ON (Enabled)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>ESP Line</label>
+                        <select id="libFreeEspLine">
+                            <option value="true">ON</option>
+                            <option value="false">OFF</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>ESP Box</label>
+                        <select id="libFreeEspBox">
+                            <option value="true">ON</option>
+                            <option value="false">OFF</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>ESP Health (Name)</label>
+                        <select id="libFreeEspHealth">
+                            <option value="false">OFF</option>
+                            <option value="true">ON</option>
+                        </select>
+                    </div>
+                </div>
+
+                <hr style="border-color: #333; margin: 25px 0;">
+
+                <h3 style="color: var(--gold); margin-bottom: 15px;"><i class="fas fa-crown"></i> VIP User Controls</h3>
+                <div class="lib-settings-grid">
+                    <div class="form-group">
+                        <label style="color: var(--gold);">VIP Aimbot FOV</label>
+                        <input type="number" id="libVipFov" value="360">
+                    </div>
+                    <div class="form-group">
+                        <label style="color: var(--gold);">Speed Hack</label>
+                        <select id="libVipSpeedHack">
+                            <option value="true">ON (Enabled)</option>
+                            <option value="false">OFF (Disabled)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label style="color: var(--gold);">ESP Line</label>
+                        <select id="libVipEspLine">
+                            <option value="true">ON</option>
+                            <option value="false">OFF</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label style="color: var(--gold);">ESP Box</label>
+                        <select id="libVipEspBox">
+                            <option value="true">ON</option>
+                            <option value="false">OFF</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label style="color: var(--gold);">ESP Health (Name)</label>
+                        <select id="libVipEspHealth">
+                            <option value="true">ON</option>
+                            <option value="false">OFF</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn-submit" style="margin-top: 10px; background: #00ccff; color: #000;" onclick="saveLibraryCloudFeatures()"><i class="fas fa-upload"></i> UPDATE ALL CLOUD FEATURES</button>
+            </div>
+        </div>
+
+        <div id="lua-tab" class="tab-content">
+            <div class="clean-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 class="clean-title"><i class="fas fa-key"></i> Master Lua Keys</h2>
+                    <button class="clean-btn" onclick="openLuaModal()"><i class="fas fa-plus"></i> Create VIP Lua</button>
+                </div>
+                
+                <div style="background: rgba(255,215,0,0.05); padding: 15px; border: 1px solid var(--gold); border-radius: 8px; margin-bottom: 20px;">
+                    <label style="color: var(--gold); font-weight: bold; margin-bottom: 10px; display: block;">Force Lua Update / Expiry</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="luaVersionInput" placeholder="New Version (e.g. 1.1)" style="max-width: 300px; height: 45px; border-radius: 8px; padding: 0 15px; border: 1px solid var(--gold); background: var(--bg-input); color: #fff;">
+                        <button class="clean-btn" onclick="updateLuaVersion()">UPDATE VERSION</button>
+                    </div>
+                    <small style="color: var(--text-muted); margin-top: 5px; display: block;">* Updating version will immediately expire all old Lua scripts for users.</small>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Key Name</th>
+                                <th>Expiry Date</th>
+                                <th>Devices</th>
+                                <th>Creator</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="luaTableBody">
+                            <tr><td colspan="6" style="text-align: center;">Loading keys...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="tm-tab" class="tab-content">
+            <div class="tm-card" style="height: calc(100vh - 100px); display: flex; flex-direction: column;">
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ddd; padding-bottom: 15px; margin-bottom: 15px; flex-shrink: 0;">
+                    <div>
+                        <h2 class="tm-title"><i class="fas fa-shield-alt" style="color: var(--gold);"></i> MASTER TM PANEL</h2>
+                        <p style="color: var(--danger); font-size: 12px; margin-top: 2px; font-weight: bold;">Viewing All Sellers & Users</p>
+                    </div>
+                    <button style="background: #000; color: var(--gold); font-weight: bold; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer;" onclick="openTmModal()"><i class="fas fa-plus"></i> VIP Pass</button>
+                </div>
+
+                <div style="flex-shrink: 0;">
+                    <h3 style="color: #555; font-size: 14px; margin-bottom: 5px;">Total Database Passwords</h3>
+                    <div style="font-size: 24px; font-weight: bold; color: #000;" id="tmTotalUsers">0</div>
+                </div>
+
+                <div class="tm-table-box">
+                    <table class="tm-table">
+                        <thead>
+                            <tr>
+                                <th>User Info</th>
+                                <th>Password</th>
+                                <th>Creator / Seller</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tmUsersList">
+                            <tr><td colspan="5" style="text-align:center; color: #000;">Loading users...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="app-update-tab" class="tab-content">
+            <div class="clean-card" style="max-width: 500px; margin: 0 auto; text-align: center; border-top: 4px solid var(--primary);">
+                <h2 class="clean-title" style="border: none;"><i class="fas fa-sync-alt"></i> App Update (Sketchware)</h2>
+                <p style="color: var(--text-muted); margin-bottom: 25px; font-size: 0.9rem;">Send update notification directly to user's app.</p>
+                
+                <div class="form-group" style="margin-bottom: 20px; text-align: left;">
+                    <label>App Version (e.g. 1.2)</label>
+                    <input type="text" id="appVersionUpd" placeholder="Enter Version Number">
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 20px; text-align: left;">
+                    <label>What's New (Changes)</label>
+                    <input type="text" id="whatNewsUpd" placeholder="Added new features...">
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 25px; text-align: left;">
+                    <label>Direct Download Link</label>
+                    <input type="url" id="appLinkUpd" placeholder="https://...">
+                </div>
+
+                <button class="btn-submit" style="margin-top: 0;" onclick="sendAppUpdate()">SEND UPDATE PUSH</button>
+            </div>
+        </div>
+
+        <div id="settings-tab" class="tab-content">
+            <div class="clean-card" style="max-width: 800px; margin: 0 auto;">
+                <h2 class="clean-title"><i class="fas fa-cogs"></i> Free User Limits</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Set separate generation limits for LUA, TM and LIBRARY panels.</p>
+                
+                <div style="background: rgba(255, 215, 0, 0.05); border: 1px solid var(--gold); border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+                    <h3 style="color: var(--gold); font-size: 1.1rem; margin-bottom: 15px;"><i class="fas fa-shield-alt"></i> TM Panel Limits</h3>
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label>Max Passwords / Day</label>
+                            <input type="number" id="tmLimitCount" value="2">
+                        </div>
+                        <div class="form-group">
+                            <label>Valid Hours</label>
+                            <input type="number" id="tmLimitHours" value="6">
+                        </div>
+                        <div class="form-group">
+                            <label>Device Limit</label>
+                            <input type="number" id="tmLimitDevice" value="1">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: rgba(0, 230, 184, 0.05); border: 1px solid var(--primary); border-radius: 8px; padding: 20px; margin-bottom: 25px;">
+                    <h3 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 15px;"><i class="fas fa-key"></i> LUA Panel Limits</h3>
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label>Max Keys / Day</label>
+                            <input type="number" id="luaLimitCount" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Valid Days</label>
+                            <input type="number" id="luaLimitDays" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Device Limit</label>
+                            <input type="number" id="luaLimitDevice" value="1">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: rgba(0, 204, 255, 0.05); border: 1px solid #00ccff; border-radius: 8px; padding: 20px; margin-bottom: 25px;">
+                    <h3 style="color: #00ccff; font-size: 1.1rem; margin-bottom: 15px;"><i class="fas fa-gamepad"></i> LIBRARY Panel Limits</h3>
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label>Max Keys / Day</label>
+                            <input type="number" id="libLimitCount" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Valid Hours</label>
+                            <input type="number" id="libLimitHours" value="2">
+                        </div>
+                        <div class="form-group">
+                            <label>Device Limit</label>
+                            <input type="number" id="libLimitDevice" value="1">
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="clean-title" style="margin-top: 30px; border-top: 1px dashed #333; padding-top: 20px;"><i class="fas fa-lock"></i> Panel Locks</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Turn on to instantly lock Free Users out of these panels.</p>
+
+                <div class="switch-container">
+                    <div style="font-weight: bold; color: #fff;"><i class="fas fa-key" style="color: var(--primary);"></i> Lock Free LUA Panel</div>
+                    <input type="checkbox" id="lockLuaCheck" style="width: 20px; height: 20px; cursor: pointer;">
+                </div>
+                
+                <div class="switch-container">
+                    <div style="font-weight: bold; color: #fff;"><i class="fas fa-shield-alt" style="color: var(--gold);"></i> Lock Free TM Panel</div>
+                    <input type="checkbox" id="lockTmCheck" style="width: 20px; height: 20px; cursor: pointer;">
+                </div>
+
+                <div class="switch-container">
+                    <div style="font-weight: bold; color: #fff;"><i class="fas fa-gamepad" style="color: #00ccff;"></i> Lock Free LIBRARY Panel</div>
+                    <input type="checkbox" id="lockLibCheck" style="width: 20px; height: 20px; cursor: pointer;">
+                </div>
+
+                <button class="btn-submit" onclick="saveMasterSettings()">SAVE ALL SETTINGS</button>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="modal-overlay" id="luaVIPModal">
+        <div class="modal-box">
+            <h3>Create VIP Lua Key</h3>
+            <input type="text" id="vipLuaKey" style="width:100%; height:45px; background:var(--bg-input); border:1px solid #444; color:#fff; border-radius:8px; padding:0 15px; margin-bottom:15px; font-family:var(--font-body); outline:none;" placeholder="MVX_VIP_XXXX">
+            <input type="number" id="vipLuaDays" style="width:100%; height:45px; background:var(--bg-input); border:1px solid #444; color:#fff; border-radius:8px; padding:0 15px; margin-bottom:15px; font-family:var(--font-body); outline:none;" placeholder="Valid Days (e.g. 30)">
+            <input type="number" id="vipLuaDev" style="width:100%; height:45px; background:var(--bg-input); border:1px solid #444; color:#fff; border-radius:8px; padding:0 15px; margin-bottom:20px; font-family:var(--font-body); outline:none;" placeholder="Device Limit (999 for UNL)">
+            <button class="clean-btn" style="width: 100%; justify-content: center; margin-bottom:10px;" onclick="createLuaKey()">Generate Key</button>
+            <button class="clean-btn" style="width: 100%; justify-content: center; background:#333; color:#fff;" onclick="closeModal('luaVIPModal')">Cancel</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="tmVIPModal">
+        <div class="modal-box">
+            <h3 style="color:var(--primary);">Generate VIP App Pass</h3>
+            <input type="text" id="vipTmUser" style="width:100%; height:45px; background:var(--bg-input); border:1px solid #444; color:#fff; border-radius:8px; padding:0 15px; margin-bottom:15px; font-family:var(--font-body); outline:none;" placeholder="Username (VIP_USER)">
+            <input type="text" id="vipTmPass" style="width:100%; height:45px; background:var(--bg-input); border:1px solid #444; color:#fff; border-radius:8px; padding:0 15px; margin-bottom:15px; font-family:var(--font-body); outline:none;" placeholder="Password">
+            <input type="number" id="vipTmDays" style="width:100%; height:45px; background:var(--bg-input); border:1px solid #444; color:#fff; border-radius:8px; padding:0 15px; margin-bottom:15px; font-family:var(--font-body); outline:none;" placeholder="Valid Days">
+            <input type="number" id="vipTmDev" style="width:100%; height:45px; background:var(--bg-input); border:1px solid #444; color:#fff; border-radius:8px; padding:0 15px; margin-bottom:20px; font-family:var(--font-body); outline:none;" placeholder="Device Limit">
+            <button class="clean-btn" style="width: 100%; justify-content: center; background:var(--primary); margin-bottom:10px;" onclick="createTmPass()">Generate Password</button>
+            <button class="clean-btn" style="width: 100%; justify-content: center; background:#333; color:#fff;" onclick="closeModal('tmVIPModal')">Cancel</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-box" style="text-align: center;">
+            <h3 style="color: var(--danger);"><i class="fas fa-exclamation-triangle"></i> WARNING</h3>
+            <p id="confirmMessage" style="color: var(--text-muted); margin-bottom: 20px;">Are you sure you want to proceed?</p>
+            <div style="display: flex; gap: 10px;">
+                <button class="clean-btn" style="flex:1; justify-content: center; background: #333; color: #fff;" onclick="closeModal('confirmModal')">Cancel</button>
+                <button class="clean-btn" style="flex:1; justify-content: center; background: var(--danger); color: #fff;" id="confirmYesBtn">Yes, Execute</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script>
+        if (sessionStorage.getItem('mvx_admin_token') !== 'SECURE_AUTHORIZED') {
+            window.location.href = 'index.html';
+        }
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAS3UXXrio_-c9uPbHwpDuTVrP-p8d903w",
+            authDomain: "white-2k-17-v4.firebaseapp.com",
+            databaseURL: "https://white-2k-17-v4-default-rtdb.firebaseio.com",
+            projectId: "white-2k-17-v4",
+            storageBucket: "white-2k-17-v4.firebasestorage.app",
+            messagingSenderId: "180909174928",
+            appId: "1:180909174928:android:148861a87d66c6980ca815"
+        };
+        
+        if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
+        const database = firebase.database(); 
+        const db = firebase.database(); 
+        const DB_PATH = "MVX_VIP_SERVER_V5";
+        const IMGBB_API_KEY = "820eb9aa6a57f863045a52c1929efc9c";
+
+        let allAppsData = {};
+        let editId = null;
+        let screenshotsArray = [];
+
+        window.onload = function() {
+            showTab('website-tab');
+            loadApps(); 
+            loadLuaKeys();
+            loadTmPasswords();
+            loadMasterSettings();
+            loadLibrarySettings(); 
+            loadLibraryKeysData();
+        };
+
+        function showToast(msg, type='success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.style.borderLeftColor = type === 'error' ? 'var(--danger)' : 'var(--primary)';
+            toast.innerHTML = `<i class="fas fa-${type==='error'?'times':'check'}-circle" style="color:${type==='error'?'var(--danger)':'var(--primary)'}"></i> <span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(()=>toast.remove(), 300); }, 3000);
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem('mvx_admin_token');
+            window.location.href = 'index.html';
+        }
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active-tab'));
+            document.getElementById(tabId).classList.add('active-tab');
+
+            document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
+            document.getElementById('nav-' + tabId).classList.add('active');
+
+            if(tabId === 'library-keys-tab') document.getElementById('formTitleText') ? document.getElementById('formTitleText').innerText = "Library Keys" : null;
+            else if(tabId === 'library-update-tab') document.getElementById('formTitleText') ? document.getElementById('formTitleText').innerText = "Library Update Settings" : null;
+            else if(tabId === 'library-limit-tab') document.getElementById('formTitleText') ? document.getElementById('formTitleText').innerText = "Library Feature Limits" : null;
+            else document.getElementById('formTitleText') ? document.getElementById('formTitleText').innerText = "Master Owner Panel" : null;
+            
+            if(window.innerWidth <= 768) {
+                document.getElementById('sidebar').classList.remove('active');
+                document.querySelector('.overlay').classList.remove('active');
+            }
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.querySelector('.overlay').classList.toggle('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function showConfirm(message, confirmCallback) {
+            document.getElementById('confirmMessage').innerText = message;
+            document.getElementById('confirmModal').style.display = 'flex';
+            
+            const yesBtn = document.getElementById('confirmYesBtn');
+            const newYesBtn = yesBtn.cloneNode(true);
+            yesBtn.parentNode.replaceChild(newYesBtn, yesBtn);
+            
+            newYesBtn.addEventListener('click', () => {
+                closeModal('confirmModal');
+                confirmCallback();
+            });
+        }
+
+        // ==========================================
+        // 1. WEBSITE ADMIN 
+        // ==========================================
+        function loadApps() {
+            database.ref(DB_PATH).on('value', snap => {
+                allAppsData = snap.val() || {};
+                const tbody = document.getElementById('appsTableBody');
+                tbody.innerHTML = '';
+                const keys = Object.keys(allAppsData).reverse();
+                if(keys.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">No apps uploaded yet.</td></tr>`;
+                    return;
+                }
+                let tableHTML = '';
+                keys.forEach(id => {
+                    const app = allAppsData[id];
+                    const isHidden = app.isHidden || false;
+                    tableHTML += `
+                        <tr>
+                            <td data-label="App Name">
+                                <div class="app-title-wrapper">
+                                    <img src="${app.logoBase64}" alt="Logo">
+                                    <span class="app-title-text">${app.appName}</span>
+                                </div>
+                            </td>
+                            <td data-label="Category">${app.gameCategory}</td>
+                            <td data-label="Type">${app.accessType}</td>
+                            <td data-label="Status">
+                                <span class="status-badge ${isHidden ? 'status-hidden' : 'status-active'}">${isHidden ? 'Hidden' : 'Active'}</span>
+                            </td>
+                            <td data-label="Actions">
+                                <div class="action-btns">
+                                    <button class="act-btn act-edit" onclick="loadEditData('${id}')"><i class="fas fa-edit"></i></button>
+                                    <button class="act-btn act-hide" onclick="toggleHide('${id}', ${isHidden})"><i class="fas ${isHidden ? 'fa-eye' : 'fa-eye-slash'}"></i></button>
+                                    <button class="act-btn act-del" onclick="deleteApp('${id}')"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>`;
+                });
+                tbody.innerHTML = tableHTML;
+            });
+        }
+
+        async function processImage(input, previewId, textId, hiddenInputId) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const method = document.getElementById('uploadMethod').value;
+            const textEl = document.getElementById(textId);
+            const previewEl = document.getElementById(previewId);
+            const hiddenEl = document.getElementById(hiddenInputId);
+
+            textEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+            if (method === 'imgbb') {
+                const formData = new FormData();
+                formData.append('image', file);
+                try {
+                    const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, { method: 'POST', body: formData });
+                    const data = await res.json();
+                    if (data.success) {
+                        hiddenEl.value = data.data.url;
+                        previewEl.src = data.data.url;
+                        previewEl.style.display = 'block';
+                        textEl.style.display = 'none';
+                    } else {
+                        showToast('ImgBB API Error!', 'error');
+                        textEl.innerHTML = '<i class="fas fa-image fa-2x"></i><br>Select Image';
+                    }
+                } catch (e) { 
+                    showToast('Upload Failed!', 'error'); 
+                    textEl.innerHTML = '<i class="fas fa-image fa-2x"></i><br>Select Image';
+                }
+            } else {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    hiddenEl.value = e.target.result;
+                    previewEl.src = e.target.result;
+                    previewEl.style.display = 'block';
+                    textEl.style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function processMultipleImages(input) {
+            const files = input.files;
+            if (screenshotsArray.length + files.length > 5) return showToast("Max 5 screenshots!", "error");
+            
+            const method = document.getElementById('uploadMethod').value;
+            showToast("Processing Screenshots...", "success");
+
+            for (let file of files) {
+                if (method === 'imgbb') {
+                    const formData = new FormData();
+                    formData.append('image', file);
+                    try {
+                        const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, { method: 'POST', body: formData });
+                        const data = await res.json();
+                        if (data.success) screenshotsArray.push(data.data.url);
+                    } catch (e) {}
+                } else {
+                    const reader = new FileReader();
+                    const b64 = await new Promise(r => { reader.onload = e => r(e.target.result); reader.readAsDataURL(file); });
+                    screenshotsArray.push(b64);
+                }
+            }
+            renderScreenshots();
+            input.value = '';
+        }
+
+        function renderScreenshots() {
+            const container = document.getElementById('screenshotContainer');
+            container.innerHTML = screenshotsArray.map((src, i) => `
+                <div class="preview-item">
+                    <img src="${src}">
+                    <button type="button" class="remove-btn" onclick="removeScreenshot(${i})">×</button>
+                </div>`).join('');
+        }
+        function removeScreenshot(i) { screenshotsArray.splice(i, 1); renderScreenshots(); }
+
+        function addExtraLink(t='', u='') {
+            const div = document.createElement('div');
+            div.className = 'extra-link-row';
+            div.innerHTML = `
+                <input type="text" placeholder="Title" class="ex-title" value="${t}" required style="background:var(--bg-input); border:1px solid #333; color:#fff; padding:10px; border-radius:8px; outline:none;">
+                <input type="url" placeholder="URL" class="ex-url" value="${u}" required style="background:var(--bg-input); border:1px solid #333; color:#fff; padding:10px; border-radius:8px; outline:none;">
+                <button type="button" onclick="this.parentElement.remove()" style="background:var(--danger); border:none; color:#fff; padding:10px; border-radius:8px; cursor:pointer;"><i class="fas fa-trash"></i></button>`;
+            document.getElementById('extraLinksContainer').appendChild(div);
+        }
+
+        function toggleHide(id, status) { database.ref(`${DB_PATH}/${id}/isHidden`).set(!status); }
+        function deleteApp(id) { if(confirm("Permanently Delete App?")) database.ref(`${DB_PATH}/${id}`).remove(); }
+
+        function loadEditData(id) {
+            const app = allAppsData[id];
+            document.getElementById('editAppId').value = id;
+            document.getElementById('formTitleText').innerHTML = "<i class='fas fa-edit'></i> EDITING: " + app.appName;
+            document.getElementById('cancelEditBtn').style.display = 'inline-block';
+            document.getElementById('updateGroup').style.display = 'flex'; 
+            
+            document.getElementById('appName').value = app.appName;
+            document.getElementById('category').value = app.gameCategory;
+            document.getElementById('accessType').value = app.accessType;
+            document.getElementById('version').value = app.version || '';
+            document.getElementById('size').value = app.size || '';
+            document.getElementById('downloadUrl').value = app.downloadUrl;
+            document.getElementById('password').value = app.password || '';
+            document.getElementById('videoUrl').value = app.passwordVideoUrl || '';
+            document.getElementById('description').value = app.description || '';
+            
+            document.getElementById('bannerValue').value = app.bannerBase64;
+            document.getElementById('bannerPreview').src = app.bannerBase64;
+            document.getElementById('bannerPreview').style.display = 'block';
+            document.getElementById('bannerText').style.display = 'none';
+
+            document.getElementById('logoValue').value = app.logoBase64;
+            document.getElementById('logoPreview').src = app.logoBase64;
+            document.getElementById('logoPreview').style.display = 'block';
+            document.getElementById('logoText').style.display = 'none';
+
+            screenshotsArray = app.screenshots || [];
+            renderScreenshots();
+            document.getElementById('extraLinksContainer').innerHTML = '';
+            if(app.extraLinks) app.extraLinks.forEach(l => addExtraLink(l.title, l.url));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelEdit() {
+            document.getElementById('uploadForm').reset();
+            document.getElementById('editAppId').value = '';
+            document.getElementById('formTitleText').innerHTML = `<i class="fas fa-upload"></i> UPLOAD NEW APP`;
+            document.getElementById('cancelEditBtn').style.display = 'none';
+            document.getElementById('updateGroup').style.display = 'none'; 
+            
+            document.getElementById('bannerPreview').style.display = 'none';
+            document.getElementById('bannerText').style.display = 'block';
+            document.getElementById('logoPreview').style.display = 'none';
+            document.getElementById('logoText').style.display = 'block';
+            screenshotsArray = [];
+            renderScreenshots();
+            document.getElementById('extraLinksContainer').innerHTML = '';
+        }
+
+        function submitApp(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const id = document.getElementById('editAppId').value;
+            const isUpdateChecked = document.getElementById('isAppUpdate') ? document.getElementById('isAppUpdate').checked : false;
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> PROCESSING...';
+
+            const links = [];
+            document.querySelectorAll('.extra-link-row').forEach(r => links.push({ title: r.querySelector('.ex-title').value, url: r.querySelector('.ex-url').value }));
+
+            const data = {
+                appName: document.getElementById('appName').value,
+                gameCategory: document.getElementById('category').value,
+                accessType: document.getElementById('accessType').value,
+                version: document.getElementById('version').value,
+                size: document.getElementById('size').value,
+                bannerBase64: document.getElementById('bannerValue').value,
+                logoBase64: document.getElementById('logoValue').value,
+                screenshots: screenshotsArray,
+                downloadUrl: document.getElementById('downloadUrl').value,
+                password: document.getElementById('password').value,
+                passwordVideoUrl: document.getElementById('videoUrl').value,
+                description: document.getElementById('description').value,
+                extraLinks: links
+            };
+
+            if(id && allAppsData[id]) {
+                data.isHidden = allAppsData[id].isHidden || false;
+                if (isUpdateChecked) {
+                    data.timestamp = Date.now();
+                    data.isUpdated = true;
+                } else {
+                    data.timestamp = allAppsData[id].timestamp || Date.now();
+                    data.isUpdated = allAppsData[id].isUpdated || false;
+                }
+            } else {
+                data.isHidden = false;
+                data.timestamp = Date.now();
+                data.isUpdated = true;
+            }
+
+            const ref = id ? database.ref(`${DB_PATH}/${id}`) : database.ref(DB_PATH).push();
+            ref.set(data).then(() => {
+                showToast("Success!");
+                cancelEdit();
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-cloud-upload-alt"></i> PUBLISH TO STORE';
+            }).catch(error => {
+                showToast("Error: " + error.message, "error");
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-cloud-upload-alt"></i> PUBLISH TO STORE';
+            });
+        }
+
+        // ==========================================
+        // 2. MASTER LUA LOGIC 
+        // ==========================================
+        function updateLuaVersion() {
+            const ver = document.getElementById('luaVersionInput').value.trim();
+            if(!ver) return showToast("Enter a version!", "error");
+            if(confirm("This will expire old Lua scripts. Continue?")) {
+                db.ref('config/version').set(ver).then(() => {
+                    showToast("Lua Version Updated!");
+                    document.getElementById('luaVersionInput').value = '';
+                });
+            }
+        }
+
+        function openLuaModal() {
+            document.getElementById('vipLuaKey').value = "MVX_VIP_" + Math.floor(Math.random() * 9000);
+            document.getElementById('luaVIPModal').style.display = 'flex';
+        }
+
+        function createLuaKey() {
+            const key = document.getElementById('vipLuaKey').value.trim();
+            const days = parseInt(document.getElementById('vipLuaDays').value) || 30;
+            const limit = parseInt(document.getElementById('vipLuaDev').value) || 1;
+            
+            if(!key) return showToast("Enter Key Name!", "error");
+
+            const date = new Date();
+            date.setDate(date.getDate() + days);
+            const expiryStr = date.toISOString().split('T')[0];
+            
+            db.ref('users/' + key).set({ 
+                expiry: expiryStr,
+                maxDevices: limit, 
+                status: 'active', 
+                hwids: null,
+                creatorUid: "OWNER", 
+                isFreeTier: false, 
+                createdAt: Date.now() 
+            }).then(() => { 
+                showToast("VIP Lua Key Created!"); 
+                closeModal('luaVIPModal'); 
+            });
+        }
+
+        function loadLuaKeys() {
+            db.ref('users').on('value', snap => {
+                const tbody = document.getElementById('luaTableBody'); tbody.innerHTML = '';
+                if(snap.exists()) {
+                    snap.forEach(child => {
+                        const data = child.val();
+                        const hwidCount = data.hwids ? Object.keys(data.hwids).length : 0;
+                        const maxD = data.maxDevices == 999 ? "∞" : data.maxDevices;
+                        const banClass = data.status === 'banned' ? 'color:var(--danger);' : 'color:#fff;';
+                        tbody.innerHTML += `
+                            <tr>
+                                <td><b>${child.key}</b></td>
+                                <td>${data.expiry || 'No Expiry'}</td>
+                                <td>${hwidCount} / ${maxD}</td>
+                                <td><span style="background:#333; padding:2px 6px; border-radius:4px; font-size:11px;">${data.creatorUid === 'OWNER' ? 'Owner' : 'Free User'}</span></td>
+                                <td><span style="${banClass} font-weight:bold;">${data.status ? data.status.toUpperCase() : 'ACTIVE'}</span></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button style="background:var(--gold); border:none; padding:5px 10px; border-radius:5px; cursor:pointer;" onclick="resetLua('${child.key}')"><i class="fas fa-sync"></i></button>
+                                        <button style="background:var(--warning); border:none; padding:5px 10px; border-radius:5px; cursor:pointer;" onclick="banLua('${child.key}', '${data.status}')"><i class="fas fa-ban"></i></button>
+                                        <button style="background:var(--danger); border:none; padding:5px 10px; border-radius:5px; color:#fff; cursor:pointer;" onclick="delLua('${child.key}')"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                }
+            });
+        }
+        function resetLua(key) { if(confirm("Reset HWID?")) db.ref(`users/${key}/hwids`).remove(); }
+        function banLua(key, status) { db.ref(`users/${key}/status`).set(status === 'active' ? 'banned' : 'active'); }
+        function delLua(key) { if(confirm("Delete Key?")) db.ref(`users/${key}`).remove(); }
+
+        // ==========================================
+        // 3. MASTER TM LOGIC (CRASH-PROOF & WHITE THEME)
+        // ==========================================
+        function openTmModal() {
+            document.getElementById('vipTmUser').value = "VIP_" + Math.floor(Math.random() * 900);
+            document.getElementById('vipTmPass').value = Math.random().toString(36).slice(-6);
+            document.getElementById('tmVIPModal').style.display = 'flex';
+        }
+
+        function createTmPass() {
+            const user = document.getElementById('vipTmUser').value.trim();
+            const pass = document.getElementById('vipTmPass').value.trim();
+            const days = parseInt(document.getElementById('vipTmDays').value) || 30;
+            const limit = document.getElementById('vipTmDev').value || "1";
+            
+            if (!user || !pass) return showToast("Fill required fields!", "error");
+
+            const newRef = db.ref('Usuarios').push();
+            const key = newRef.key;
+            
+            const now = new Date();
+            const rgtime = String(now.getHours()).padStart(2, '0') + ":" + String(now.getMinutes()).padStart(2, '0') + " - " + 
+                           String(now.getDate()).padStart(2, '0') + "/" + String(now.getMonth() + 1).padStart(2, '0') + "/" + 
+                           String(now.getFullYear()).slice(-2);
+
+            const expiryDate = new Date();
+            expiryDate.setDate(now.getDate() + days);
+            const validadeTime = String(expiryDate.getTime());
+
+            const userData = {
+                "Usuário": user, "Senha": pass, "Cargo": "Admin", "Revendedor": "Owner Master",
+                "Status": "true", "Coins": "0", "Conectados": "0", "Dispositivos": "[]",
+                "Acessos": String(limit), "Key": key, "rgtime": rgtime, "Validade": validadeTime,
+                "CreatorUid": "OWNER", "createdAt": now.getTime()
+            };
+
+            newRef.set(userData).then(() => {
+                showToast("VIP Password Created!");
+                closeModal('tmVIPModal');
+            }).catch(err => showToast(err.message, "error"));
+        }
+
+        function loadTmPasswords() {
+            db.ref('Usuarios').on('value', snap => {
+                const listDiv = document.getElementById('tmUsersList'); 
+                listDiv.innerHTML = '';
+                let total = 0;
+                
+                if(snap.exists()) {
+                    let htmlContent = '';
+                    const allData = [];
+                    
+                    snap.forEach(child => {
+                        let dataObj = child.val();
+                        if (dataObj) {
+                            dataObj.dbKey = child.key;
+                            allData.push(dataObj);
+                        }
+                    });
+
+                    // 100% Safe sorting
+                    allData.sort((a, b) => {
+                        let timeA = a.createdAt ? Number(a.createdAt) : 0;
+                        let timeB = b.createdAt ? Number(b.createdAt) : 0;
+                        return timeB - timeA;
+                    });
+
+                    allData.forEach(data => {
+                        total++;
+                        let isExpired = false;
+                        
+                        if(data.Validade && data.Validade !== "∞") {
+                            let vTime = parseInt(data.Validade);
+                            if(!isNaN(vTime) && Date.now() > vTime) {
+                                isExpired = true;
+                            }
+                        }
+
+                        const statusDisplay = isExpired ? `<span style="color:var(--danger); font-weight:bold;">Expired</span>` : `<span style="color:green; font-weight:bold;">Active</span>`;
+                        
+                        // Safe rendering
+                        const creator = data.Revendedor || data.Cargo || "Unknown";
+                        const userName = data.Usuário || data.Usuario || "Unknown User";
+                        const pass = data.Senha || data.password || "No Pass";
+
+                        htmlContent += `
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:10px;">
+                                        <div class="tm-user-icon"><i class="fas fa-user-shield"></i></div>
+                                        <strong style="color:#000;">${userName}</strong>
+                                    </div>
+                                </td>
+                                <td>${pass}</td>
+                                <td><span style="background:#000; color:#fff; padding:2px 6px; border-radius:4px; font-size:11px;">${creator}</span></td>
+                                <td>${statusDisplay}</td>
+                                <td>
+                                    <button style="background:transparent; border:none; color:var(--danger); font-size:1.2rem; cursor:pointer;" onclick="deleteTm('${data.dbKey}')"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                    listDiv.innerHTML = htmlContent;
+                } else {
+                    listDiv.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#000;">No users found.</td></tr>`;
+                }
+                document.getElementById('tmTotalUsers').innerText = total;
+            });
+        }
+        function deleteTm(key) { if(confirm("Permanently delete this user?")) db.ref(`Usuarios/${key}`).remove(); }
+
+        // ==========================================
+        // 4. APP UPDATE LOGIC
+        // ==========================================
+        function sendAppUpdate() {
+            const version = document.getElementById('appVersionUpd').value.trim();
+            const news = document.getElementById('whatNewsUpd').value.trim();
+            const link = document.getElementById('appLinkUpd').value.trim();
+
+            if (!version || !news || !link) return showToast("Fill all update fields!", "error");
+
+            db.ref('update/update').set({
+                "version": version,
+                "message": news,
+                "link": link
+            }).then(() => {
+                showToast("App Update Pushed Successfully!");
+                document.getElementById('appVersionUpd').value = "";
+                document.getElementById('whatNewsUpd').value = "";
+                document.getElementById('appLinkUpd').value = "";
+            }).catch((error) => showToast(error.message, "error"));
+        }
+
+        // ==========================================
+        // 5. MASTER SETTINGS & LIMITS
+        // ==========================================
+        function loadMasterSettings() {
+            db.ref('config').on('value', snap => {
+                if(snap.exists()) {
+                    const data = snap.val();
+                    
+                    if(data.free_limits) {
+                        if(data.free_limits.tm) {
+                            document.getElementById('tmLimitCount').value = data.free_limits.tm.limitCount || 2;
+                            document.getElementById('tmLimitHours').value = data.free_limits.tm.limitHours || 6;
+                            document.getElementById('tmLimitDevice').value = data.free_limits.tm.limitDevice || 1;
+                        } 
+                        if(data.free_limits.lua) {
+                            document.getElementById('luaLimitCount').value = data.free_limits.lua.limitCount || 1;
+                            document.getElementById('luaLimitDays').value = data.free_limits.lua.limitDays || 1;
+                            document.getElementById('luaLimitDevice').value = data.free_limits.lua.limitDevice || 1;
+                        }
+                        if(data.free_limits.library) {
+                            document.getElementById('libLimitCount').value = data.free_limits.library.limitCount || 1;
+                            document.getElementById('libLimitHours').value = data.free_limits.library.limitHours || 2;
+                            document.getElementById('libLimitDevice').value = data.free_limits.library.limitDevice || 1;
+                        }
+                    }
+                    
+                    if(data.panel_locks) {
+                        document.getElementById('lockLuaCheck').checked = data.panel_locks.lua === true;
+                        document.getElementById('lockTmCheck').checked = data.panel_locks.tm === true;
+                        document.getElementById('lockLibCheck').checked = data.panel_locks.library === true;
+                    }
+                }
+            });
+        }
+
+        function saveMasterSettings() {
+            const tmLimitCount = parseInt(document.getElementById('tmLimitCount').value);
+            const tmLimitHours = parseInt(document.getElementById('tmLimitHours').value);
+            const tmLimitDevice = parseInt(document.getElementById('tmLimitDevice').value);
+            
+            const luaLimitCount = parseInt(document.getElementById('luaLimitCount').value);
+            const luaLimitDays = parseInt(document.getElementById('luaLimitDays').value);
+            const luaLimitDevice = parseInt(document.getElementById('luaLimitDevice').value);
+
+            const libLimitCount = parseInt(document.getElementById('libLimitCount').value);
+            const libLimitHours = parseInt(document.getElementById('libLimitHours').value);
+            const libLimitDevice = parseInt(document.getElementById('libLimitDevice').value);
+
+            const lockLua = document.getElementById('lockLuaCheck').checked;
+            const lockTm = document.getElementById('lockTmCheck').checked;
+            const lockLib = document.getElementById('lockLibCheck').checked;
+
+            db.ref('config').update({
+                free_limits: { 
+                    tm: { limitCount: tmLimitCount, limitHours: tmLimitHours, limitDevice: tmLimitDevice },
+                    lua: { limitCount: luaLimitCount, limitDays: luaLimitDays, limitDevice: luaLimitDevice },
+                    library: { limitCount: libLimitCount, limitHours: libLimitHours, limitDevice: libLimitDevice }
+                },
+                panel_locks: { lua: lockLua, tm: lockTm, library: lockLib }
+            }).then(() => showToast("All Settings & Locks Saved!"));
+        }
+
+        // ==========================================
+        // 6. MASTER LIBRARY (C++ MOD MENU) LOGIC
+        // ==========================================
+        function loadLibrarySettings() {
+            db.ref('app_settings').on('value', (snapshot) => {
+                const data = snapshot.val();
+                if (data) {
+                    document.getElementById("libLiveVersion").value = data.live_version || "1.0";
+                    document.getElementById("libBetaVersion").value = data.beta_version || "1.0";
+                    document.getElementById("libIsMaintenance").value = data.is_maintenance || "false";
+                    document.getElementById("libMaintenanceMsg").value = data.maintenance_msg || "";
+                    document.getElementById("libUpdateLink").value = data.update_link || "";
+                    document.getElementById("libFreeLink").value = data.free_link || "";
+                    document.getElementById("libPaidLink").value = data.paid_link || "";
+                    document.getElementById("libVideoLink").value = data.video_link || "";
+
+                    // Free Users Controls Load
+                    document.getElementById("libFreeFov").value = data.free_fov || "120";
+                    document.getElementById("libFreeSpeedHack").value = data.free_speedhack || "false";
+                    document.getElementById("libFreeEspLine").value = data.free_espline || "true";
+                    document.getElementById("libFreeEspBox").value = data.free_espbox || "true";
+                    document.getElementById("libFreeEspHealth").value = data.free_esphealth || "false";
+
+                    // VIP Users Controls Load
+                    document.getElementById("libVipFov").value = data.vip_fov || "360";
+                    document.getElementById("libVipSpeedHack").value = data.vip_speedhack || "true";
+                    document.getElementById("libVipEspLine").value = data.vip_espline || "true";
+                    document.getElementById("libVipEspBox").value = data.vip_espbox || "true";
+                    document.getElementById("libVipEspHealth").value = data.vip_esphealth || "true";
+                }
+            });
+        }
+
+        function saveLibrarySettings() {
+            db.ref('app_settings').update({
+                live_version: document.getElementById("libLiveVersion").value,
+                beta_version: document.getElementById("libBetaVersion").value,
+                is_maintenance: document.getElementById("libIsMaintenance").value,
+                maintenance_msg: document.getElementById("libMaintenanceMsg").value,
+                update_link: document.getElementById("libUpdateLink").value,
+                free_link: document.getElementById("libFreeLink").value,
+                paid_link: document.getElementById("libPaidLink").value,
+                video_link: document.getElementById("libVideoLink").value
+            }).then(() => showToast("App Settings Updated!"));
+        }
+
+        // UPDATE BOTH FREE AND VIP CLOUD FEATURES
+        function saveLibraryCloudFeatures() {
+            db.ref('app_settings').update({
+                // Free
+                free_fov: document.getElementById("libFreeFov").value,
+                free_speedhack: document.getElementById("libFreeSpeedHack").value,
+                free_espline: document.getElementById("libFreeEspLine").value,
+                free_espbox: document.getElementById("libFreeEspBox").value,
+                free_esphealth: document.getElementById("libFreeEspHealth").value,
+                
+                // VIP
+                vip_fov: document.getElementById("libVipFov").value,
+                vip_speedhack: document.getElementById("libVipSpeedHack").value,
+                vip_espline: document.getElementById("libVipEspLine").value,
+                vip_espbox: document.getElementById("libVipEspBox").value,
+                vip_esphealth: document.getElementById("libVipEspHealth").value
+            }).then(() => showToast("Cloud Features Updated for Free & VIP!"));
+        }
+
+        function generateRandomNumber(length) {
+            let result = '';
+            for (let i = 0; i < length; i++) result += Math.floor(Math.random() * 10);
+            return result;
+        }
+
+        function generateLibraryVIPKey() {
+            const userName = document.getElementById("libUserName").value || "Unknown Client";
+            const timeValue = parseInt(document.getElementById("libTimeValue").value);
+            const timeFormat = document.getElementById("libTimeFormat").value;
+            const deviceLimit = parseInt(document.getElementById("libDeviceLimit").value);
+
+            if (timeValue < 1 || deviceLimit < 1) return showToast("Duration and Limit must be at least 1!", "error");
+
+            let totalHours = timeValue;
+            if (timeFormat === "days") totalHours = timeValue * 24;
+
+            const newKey = generateRandomNumber(10); 
+            const keyData = { type: "vip", status: "Unused", duration: totalHours, maxDevices: deviceLimit, clientName: userName, expiresAt: 0, devices: {} };
+
+            db.ref('licenses/' + newKey).set(keyData).then(() => {
+                document.getElementById("libResultBox").style.display = "flex";
+                document.getElementById("libGeneratedKey").value = newKey;
+                showToast("Library VIP Key Generated!");
+            }).catch((error) => showToast(error.message, "error"));
+        }
+
+        function copyLibraryKey() {
+            const copyText = document.getElementById("libGeneratedKey");
+            copyText.select();
+            document.execCommand("copy");
+            showToast("Key Copied!");
+        }
+
+        // ==========================================
+        // GMAIL & DEVICE TRACKING LOGIC IN TABLES
+        // ==========================================
+        function loadLibraryKeysData() {
+            db.ref('licenses').on('value', (snapshot) => {
+                const data = snapshot.val();
+                
+                const vipTableBody = document.getElementById("libVipKeysTableBody");
+                const freeTableBody = document.getElementById("libFreeKeysTableBody");
+                vipTableBody.innerHTML = ""; 
+                freeTableBody.innerHTML = ""; 
+                
+                if (data) {
+                    Object.keys(data).reverse().forEach(keyName => {
+                        const keyInfo = data[keyName];
+
+                        // Device List Dropdown Logic
+                        let deviceListHTML = "<span style='color:#888; font-size:12px;'>No devices yet</span>";
+                        let currentDeviceCount = 0;
+                        if (keyInfo.devices) {
+                            currentDeviceCount = Object.keys(keyInfo.devices).length;
+                            // Clickable Dropdown for Devices
+                            deviceListHTML = `<details style="cursor:pointer;">
+                                <summary style="color:var(--primary); font-size:12px; font-weight:bold; outline:none; list-style:none;">View Devices (${currentDeviceCount}) <i class="fas fa-caret-down"></i></summary>
+                                <div style='font-size:11px; color:#aaa; margin-top:8px; padding-left:10px; border-left:2px solid var(--primary);'>`;
+                            Object.values(keyInfo.devices).forEach((modelName) => {
+                                deviceListHTML += `<span style="display:block; margin-bottom:3px;">📱 ${modelName}</span>`;
+                            });
+                            deviceListHTML += "</div></details>";
+                        }
+
+                        let statusClass = "status-unused";
+                        if (keyInfo.status === "Active") statusClass = "status-active";
+                        else if (keyInfo.status === "Expired" || keyInfo.status === "Blocked") statusClass = "status-hidden";
+
+                        let limitText = `${currentDeviceCount} / ${keyInfo.maxDevices || 1} Used`;
+                        
+                        // Gmail and Name Logic
+                        let clientEmail = keyInfo.email || ""; 
+                        let clientNameDisplay = keyInfo.clientName || "Unknown / Old Key";
+                        let clientColor = keyInfo.type === "free" ? "#aaa" : "var(--gold)"; 
+                        
+                        let clientHtml = `<div style="color: ${clientColor}; font-size: 11px; margin-top: 3px;"><i class="fas fa-user"></i> ${clientNameDisplay}</div>`;
+                        // If it's a free key, append the email below the name
+                        if(keyInfo.type === "free" && clientEmail !== "") {
+                            clientHtml += `<div style="color: #888; font-size: 10px; margin-top: 3px;"><i class="fas fa-envelope"></i> ${clientEmail}</div>`;
+                        }
+
+                        const tr = document.createElement("tr");
+                        tr.innerHTML = `
+                            <td>
+                                <div style="font-family: monospace; font-weight: bold; color: #fff; font-size: 14px;">${keyName}</div>
+                                ${clientHtml}
+                                <div style="font-size: 10px; color: #888; margin-top: 5px;">${(keyInfo.type || "VIP").toUpperCase()} | ${keyInfo.duration || "N/A"} Hrs</div>
+                            </td>
+                            <td>
+                                <span class="status-badge ${statusClass}">${keyInfo.status}</span>
+                                <div style="font-size: 11px; color: #aaa; margin-top: 5px;">Limit: ${limitText}</div>
+                            </td>
+                            <td>${deviceListHTML}</td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="act-btn ${keyInfo.status === 'Blocked' ? 'act-edit' : 'act-hide'}" onclick="updateLibraryStatus('${keyName}', '${keyInfo.status === 'Blocked' ? 'Active' : 'Blocked'}')">
+                                        <i class="fas ${keyInfo.status === 'Blocked' ? 'fa-unlock' : 'fa-lock'}"></i>
+                                    </button>
+                                    <button class="act-btn act-del" onclick="deleteLibraryKey('${keyName}')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        `;
+
+                        if (keyInfo.type === "free") freeTableBody.appendChild(tr);
+                        else vipTableBody.appendChild(tr);
+                    });
+                }
+            });
+        }
+
+        function updateLibraryStatus(keyName, newStatus) {
+            showConfirm(`Are you sure you want to ${newStatus} this key?`, () => db.ref('licenses/' + keyName).update({ status: newStatus }));
+        }
+
+        function deleteLibraryKey(keyName) {
+            showConfirm("Permanently delete this Library key?", () => db.ref('licenses/' + keyName).remove());
+        }
+
+    </script>
+</body>
+</html>

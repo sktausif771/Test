@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#00e6b8">
+    <title>ACCOUNT SAVING | MVX STORE</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        :root {
+            --primary: #00e6b8; --primary-dim: rgba(0, 230, 184, 0.15);
+            --gold: #ffd700; --gold-dim: rgba(255, 215, 0, 0.15);
+            --danger: #ff003c; --danger-dim: rgba(255, 0, 60, 0.15);
+            --bg-void: #000000; --bg-card: #0c101a; --bg-input: #1a1f2c;
+            --text-primary: #ffffff; --text-muted: #9ca3af;
+            --glass-bg: rgba(8, 11, 18, 0.8); --glass-border: 1px solid rgba(0, 230, 184, 0.2);
+            --font-head: 'Rajdhani', sans-serif; --font-body: 'Space Grotesk', sans-serif;
+        }
+
+        body { background: var(--bg-void); color: var(--text-primary); font-family: var(--font-body); min-height: 100vh; overflow-x: hidden; }
+
+        /* Background Effects */
+        .grid-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(rgba(0, 230, 184, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 230, 184, 0.03) 1px, transparent 1px); background-size: 50px 50px; pointer-events: none; z-index: -1; animation: gridShift 15s linear infinite; }
+        .glow-orb { position: fixed; width: 60vmax; height: 60vmax; border-radius: 50%; background: radial-gradient(circle at center, rgba(0, 230, 184, 0.1) 0%, transparent 70%); filter: blur(50px); pointer-events: none; z-index: -1; top: -20vmax; left: -20vmax; animation: orbFloat 20s ease-in-out infinite alternate; }
+        @keyframes gridShift { 0% { background-position: 0 0; } 100% { background-position: 50px 50px; } }
+        @keyframes orbFloat { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(10%,10%) scale(1.2); } }
+
+        /* 🔐 LOGIN OVERLAY */
+        #loginOverlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-void); z-index: 99999;
+            display: flex; align-items: center; justify-content: center; flex-direction: column;
+            padding: 20px; backdrop-filter: blur(10px);
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #loginOverlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+        .login-overlay-box {
+            text-align: center; max-width: 420px; width: 100%;
+            padding: 40px 30px; background: var(--glass-bg);
+            backdrop-filter: blur(20px); border: var(--glass-border);
+            border-radius: 24px; box-shadow: 0 0 60px var(--primary-dim);
+            animation: fadeInUp 0.6s ease;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .login-overlay-logo {
+            font-family: 'Orbitron', sans-serif; font-size: 2.8rem; font-weight: 900;
+            color: var(--primary); text-shadow: 0 0 30px var(--primary-dim);
+            margin-bottom: 5px; letter-spacing: 2px;
+        }
+        .login-overlay-sub {
+            color: var(--text-muted); font-size: 1rem; margin-bottom: 30px;
+            font-weight: 500; letter-spacing: 1px;
+        }
+
+        .login-overlay-icon {
+            font-size: 4rem; color: var(--primary); margin-bottom: 15px;
+            display: block; animation: pulseGlow 2s infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { text-shadow: 0 0 20px var(--primary-dim); transform: scale(1); }
+            50% { text-shadow: 0 0 50px var(--primary); transform: scale(1.05); }
+        }
+
+        .login-input-group { margin-bottom: 18px; text-align: left; position: relative; }
+        .login-input-group i {
+            position: absolute; top: 50%; left: 15px;
+            transform: translateY(-50%); color: var(--text-muted); font-size: 1.1rem;
+        }
+        .login-input-group input {
+            width: 100%; padding: 15px 15px 15px 45px; background: var(--bg-input);
+            border: 1px solid #333; border-radius: 12px; color: #fff;
+            font-family: var(--font-body); font-size: 1rem; outline: none; transition: 0.3s;
+        }
+        .login-input-group input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-dim); }
+
+        .login-overlay-btn {
+            width: 100%; padding: 16px; background: var(--primary); color: #000;
+            border: none; border-radius: 12px; font-family: var(--font-head);
+            font-size: 1.2rem; font-weight: 700; cursor: pointer; transition: 0.3s;
+            display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 5px;
+        }
+        .login-overlay-btn:hover { box-shadow: 0 0 30px var(--primary); transform: translateY(-2px); }
+
+        .login-overlay-divider {
+            display: flex; align-items: center; margin: 20px 0;
+            color: #555; font-size: 0.9rem;
+        }
+        .login-overlay-divider::before,
+        .login-overlay-divider::after { content: ''; flex: 1; height: 1px; background: #333; margin: 0 10px; }
+
+        .login-google-btn {
+            width: 100%; padding: 15px; background: #ffffff; color: #3c4043;
+            border: 1px solid #dadce0; border-radius: 12px;
+            font-family: var(--font-body); font-size: 1.1rem; font-weight: 600;
+            cursor: pointer; transition: 0.3s;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .login-google-btn:hover { background: #f8f9fa; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(255,255,255,0.1); }
+        .google-icon { width: 20px; height: 20px; }
+
+        .login-overlay-footer {
+            margin-top: 25px; font-size: 0.8rem; color: var(--text-muted);
+            opacity: 0.6; font-family: 'Share Tech Mono', monospace;
+        }
+
+        .login-error-msg { color: var(--danger); font-size: 0.85rem; margin-top: 10px; display: none; font-weight: 600; }
+
+        /* Header */
+        .header { position: sticky; top: 0; background: var(--glass-bg); backdrop-filter: blur(10px); border-bottom: var(--glass-border); height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; z-index: 100; }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .menu-btn, .search-btn { font-size: 1.5rem; color: var(--text-primary); cursor: pointer; background: none; border: none; }
+        .brand { font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+        
+        /* Sidebar */
+        .sidebar { position: fixed; top: 0; left: -300px; width: 300px; height: 100%; background: #080b12; border-right: var(--glass-border); z-index: 1000; transition: 0.3s; padding: 20px; overflow-y: auto; }
+        .sidebar.active { left: 0; }
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 999; display: none; }
+        .overlay.active { display: block; }
+        .close-btn { position: absolute; top: 20px; right: 20px; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; }
+        
+        .sidebar-logo { text-align: center; margin-bottom: 30px; margin-top: 20px; font-family: 'Orbitron', sans-serif; font-size: 1.5rem; color: var(--primary); }
+        .sidebar-menu a { display: flex; align-items: center; gap: 15px; padding: 15px; color: var(--text-primary); text-decoration: none; border-radius: 8px; margin-bottom: 10px; transition: 0.3s; cursor: pointer; font-weight: 600; font-family: var(--font-head); font-size: 1.1rem;}
+        .sidebar-menu a:hover { background: var(--bg-input); color: var(--primary); }
+        
+        .login-redirect-btn { width: 100%; padding: 15px; background: var(--primary); color: #000; border: none; border-radius: 8px; font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; cursor: pointer; margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s;}
+        .login-redirect-btn:hover { box-shadow: 0 0 15px var(--primary-dim); }
+
+        /* ড্রপডাউন ফিল্টার বার */
+        .filter-bar {
+            padding: 12px 20px; background: var(--bg-card); border-bottom: 1px solid #333;
+            position: sticky; top: 70px; z-index: 90;
+            display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start;
+        }
+
+        .dropdown-group { flex: 1; min-width: 120px; position: relative; }
+
+        .dropdown-main-btn {
+            width: 100%; padding: 12px 16px; background: var(--bg-input);
+            border: 2px solid #333; border-radius: 12px; color: var(--text-primary);
+            font-family: var(--font-head); font-size: 1.1rem; font-weight: 700;
+            cursor: pointer; transition: 0.3s;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 10px; text-align: left;
+        }
+        .dropdown-main-btn:hover { border-color: var(--text-muted); }
+        .dropdown-main-btn .arrow { transition: transform 0.3s ease; font-size: 0.9rem; color: var(--text-muted); }
+        .dropdown-main-btn.open .arrow { transform: rotate(180deg); }
+
+        .dropdown-main-btn.active-ban { border-color: var(--danger); background: var(--danger-dim); color: var(--danger); }
+        .dropdown-main-btn.active-noban { border-color: var(--primary); background: var(--primary-dim); color: var(--primary); }
+        .dropdown-main-btn.active-category { border-color: var(--gold); background: var(--gold-dim); color: var(--gold); }
+        .dropdown-main-btn.active-server { border-color: #00ccff; background: rgba(0, 204, 255, 0.1); color: #00ccff; }
+
+        .dropdown-menu {
+            display: none; position: absolute; top: calc(100% + 8px); left: 0; width: 100%;
+            background: var(--bg-card); border: 1px solid #333; border-radius: 12px;
+            padding: 8px; z-index: 100; box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            max-height: 250px; overflow-y: auto; animation: dropDown 0.2s ease;
+        }
+        .dropdown-menu.open { display: block; }
+
+        @keyframes dropDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown-menu::-webkit-scrollbar { width: 4px; }
+        .dropdown-menu::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        .dropdown-item {
+            padding: 10px 14px; border-radius: 8px; color: var(--text-muted);
+            font-family: var(--font-body); font-size: 0.9rem; font-weight: 600;
+            cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 8px;
+        }
+        .dropdown-item:hover { background: var(--bg-input); color: var(--text-primary); }
+        .dropdown-item.active { background: var(--primary-dim); color: var(--primary); }
+        .dropdown-item .flag { font-size: 1.1rem; }
+        .dropdown-item .check { margin-left: auto; color: var(--primary); display: none; }
+        .dropdown-item.active .check { display: inline; }
+
+        /* Search Bar */
+        .search-container { padding: 12px 20px; background: var(--bg-void); border-bottom: 1px solid #222; display: none; }
+        .search-box { width: 100%; background: var(--bg-input); border: var(--glass-border); border-radius: 8px; padding: 12px 15px; color: #fff; font-size: 1rem; outline: none; }
+        .search-box:focus { border-color: var(--primary); }
+
+        /* Feed System (App Cards) */
+        .feed-container { max-width: 800px; margin: 0 auto; padding: 20px; padding-bottom: 100px; display: flex; flex-direction: column; gap: 30px; }
+        .yt-card { display: flex; flex-direction: column; cursor: pointer; transition: 0.3s; position: relative; }
+        .yt-card:hover { transform: translateY(-5px); }
+        .yt-banner-wrapper { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; background: var(--bg-input); border: var(--glass-border); }
+        .yt-banner { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
+        .yt-card:hover .yt-banner { transform: scale(1.05); }
+        
+        .ban-badge {
+            position: absolute; top: 10px; left: 10px; background: var(--danger); color: #fff;
+            padding: 5px 14px; border-radius: 5px; font-size: 0.8rem;
+            font-family: var(--font-head); font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px; box-shadow: 0 0 20px var(--danger-dim); z-index: 2;
+            animation: banPulse 2s infinite;
+        }
+        @keyframes banPulse {
+            0%, 100% { box-shadow: 0 0 10px var(--danger-dim); }
+            50% { box-shadow: 0 0 30px var(--danger); }
+        }
+
+        .noban-badge {
+            position: absolute; top: 10px; left: 10px; background: var(--primary); color: #000;
+            padding: 5px 14px; border-radius: 5px; font-size: 0.8rem;
+            font-family: var(--font-head); font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px; box-shadow: 0 0 20px var(--primary-dim); z-index: 2;
+        }
+
+        .server-badge {
+            position: absolute; bottom: 10px; right: 10px;
+            background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); color: #fff;
+            padding: 4px 12px; border-radius: 20px; font-size: 0.7rem;
+            font-family: var(--font-head); font-weight: 600; letter-spacing: 0.5px;
+            border: 1px solid rgba(255,255,255,0.1); z-index: 2;
+        }
+
+        .yt-info { display: flex; gap: 15px; margin-top: 15px; align-items: flex-start; }
+        .yt-text { flex: 1; }
+        .yt-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 5px; color: var(--text-primary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .yt-meta { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+
+        /* নতুন: শুধু ইমেইল + টাইম */
+        .yt-email-row { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--text-muted); font-weight: 500; margin-top: 3px; }
+        .yt-email-row i { color: var(--primary); font-size: 0.8rem; }
+        .yt-time-row { font-size: 0.78rem; color: #6b7280; margin-top: 3px; }
+
+        .empty-state { text-align: center; padding: 50px 20px; color: var(--text-muted); }
+        .empty-state i { font-size: 4rem; margin-bottom: 20px; opacity: 0.5; }
+
+        .load-more-container { text-align: center; margin: 20px 0 50px; width: 100%; display: none; }
+        .btn-load-more { background: var(--bg-input); border: 1px solid var(--primary); color: var(--primary); padding: 12px 30px; border-radius: 8px; font-family: var(--font-head); font-size: 1.1rem; cursor: pointer; transition: 0.3s; }
+        .btn-load-more:hover { background: var(--primary-dim); box-shadow: 0 0 15px var(--primary-dim); }
+
+        /* Custom Admin Password Modal */
+        .pass-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 2000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
+        .pass-modal { background: var(--bg-card); padding: 25px; border-radius: 15px; border: 1px solid var(--primary); text-align: center; width: 90%; max-width: 350px; box-shadow: 0 0 30px var(--primary-dim); }
+        .pass-modal h3 { color: var(--primary); font-family: var(--font-head); margin-bottom: 15px; }
+        .pass-modal input { width: 100%; background: var(--bg-input); border: 1px solid #333; color: #fff; padding: 12px; border-radius: 8px; margin-bottom: 20px; outline: none; font-size: 1rem; text-align: center; letter-spacing: 3px; }
+        .pass-modal input:focus { border-color: var(--primary); }
+        .pass-btns { display: flex; gap: 10px; }
+        .pass-btns button { flex: 1; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-cancel { background: #333; color: #fff; }
+        .btn-verify { background: var(--primary); color: #000; }
+        .btn-verify:hover { box-shadow: 0 0 15px var(--primary-dim); }
+
+        /* Local Toast */
+        .local-toast { position: fixed; top: 80px; right: 20px; background: var(--bg-input); border-left: 4px solid var(--primary); padding: 15px 20px; border-radius: 8px; display: none; gap: 10px; align-items: center; color: #fff; z-index: 9999; box-shadow: 0 5px 15px rgba(0,0,0,0.5); font-weight: 500;}
+        
+        .spinner { display: none; }
+        .btn-loading .spinner { display: inline-block; animation: spin 1s linear infinite; }
+        .btn-loading .btn-text { display: none; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .admin-panel-hidden { display: none !important; }
+
+        /* ফ্লোটিং প্লাস বাটন */
+        .fab-container { position: fixed; bottom: 30px; right: 30px; z-index: 999; }
+        .fab-btn {
+            width: 65px; height: 65px; border-radius: 50%;
+            background: var(--primary); color: #000; border: none;
+            font-size: 2rem; cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 230, 184, 0.4);
+            transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .fab-btn:hover { transform: scale(1.1); box-shadow: 0 4px 30px rgba(0, 230, 184, 0.6); }
+        .fab-btn i { transition: transform 0.3s ease; }
+        .fab-btn.open i { transform: rotate(45deg); }
+
+        /* আপলোড মোডাল */
+        .upload-modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px);
+            z-index: 10000; display: none; align-items: center; justify-content: center; padding: 20px;
+        }
+        .upload-modal-overlay.active { display: flex; }
+        .upload-modal-box {
+            background: var(--bg-card); border: 1px solid var(--primary);
+            border-radius: 20px; padding: 30px; max-width: 500px; width: 100%;
+            max-height: 90vh; overflow-y: auto;
+            box-shadow: 0 0 50px var(--primary-dim);
+            animation: fadeInUp 0.4s ease;
+        }
+        .upload-modal-box h2 {
+            color: var(--primary); font-family: var(--font-head); margin-bottom: 20px;
+            display: flex; align-items: center; gap: 10px;
+            border-bottom: 1px solid #333; padding-bottom: 15px; font-size: 1.3rem;
+        }
+        .upload-modal-box .close-modal-btn {
+            background: none; border: none; color: var(--text-muted);
+            font-size: 1.5rem; cursor: pointer; margin-left: auto; transition: 0.3s;
+        }
+        .upload-modal-box .close-modal-btn:hover { color: var(--danger); }
+
+        .upload-form-group { margin-bottom: 15px; }
+        .upload-form-group label { display: block; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 5px; font-weight: 600; }
+        .upload-form-group input,
+        .upload-form-group select,
+        .upload-form-group textarea {
+            width: 100%; padding: 12px 15px; background: var(--bg-input);
+            border: 1px solid #333; border-radius: 10px; color: #fff;
+            font-family: var(--font-body); font-size: 1rem; outline: none; transition: 0.3s;
+        }
+        .upload-form-group input:focus,
+        .upload-form-group select:focus,
+        .upload-form-group textarea:focus { border-color: var(--primary); }
+
+        .ban-options { display: flex; gap: 15px; margin: 5px 0 10px 0; }
+        .ban-option-btn {
+            flex: 1; padding: 12px 10px; border-radius: 10px;
+            border: 2px solid #333; background: var(--bg-input);
+            color: var(--text-muted); font-family: var(--font-head);
+            font-size: 1rem; font-weight: 700; cursor: pointer;
+            transition: 0.3s; text-align: center;
+        }
+        .ban-option-btn:hover { border-color: var(--text-muted); }
+        .ban-option-btn.active-no-ban { border-color: var(--primary); background: var(--primary-dim); color: var(--primary); box-shadow: 0 0 20px var(--primary-dim); }
+        .ban-option-btn.active-ban { border-color: var(--danger); background: var(--danger-dim); color: var(--danger); box-shadow: 0 0 20px var(--danger-dim); }
+
+        .server-options { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 5px 0 10px 0; }
+        .server-option-btn {
+            padding: 8px 5px; border-radius: 8px; border: 2px solid #333;
+            background: var(--bg-input); color: var(--text-muted);
+            font-family: var(--font-body); font-size: 0.8rem; font-weight: 600;
+            cursor: pointer; transition: 0.3s; text-align: center;
+        }
+        .server-option-btn:hover { border-color: var(--text-muted); }
+        .server-option-btn.active-server { border-color: var(--primary); background: var(--primary-dim); color: var(--primary); }
+        .server-other-box { display: none; margin-top: 10px; }
+        .server-other-box.show { display: block; }
+
+        .custom-file-upload { display: flex; gap: 10px; align-items: center; }
+        .custom-file-upload input[type="file"] { display: none; }
+        .custom-file-label {
+            flex: 1; padding: 12px 15px; background: var(--bg-input);
+            border: 1px solid #333; border-radius: 10px; color: var(--text-muted);
+            cursor: pointer; text-align: center; transition: 0.3s; font-size: 0.9rem;
+        }
+        .custom-file-label:hover { border-color: var(--primary); }
+        .custom-file-label.has-image { border-color: var(--primary); color: var(--primary); }
+        .upload-preview-img { width: 60px; height: 60px; border-radius: 10px; object-fit: cover; border: 1px solid var(--primary); display: none; }
+        .upload-preview-img.show { display: block; }
+
+        .other-game-box { display: none; margin-top: 10px; }
+        .other-game-box.show { display: block; }
+
+        .contact-type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 5px 0 10px 0; }
+        .contact-type-btn {
+            padding: 10px; border-radius: 8px; border: 2px solid #333;
+            background: var(--bg-input); color: var(--text-muted);
+            font-family: var(--font-body); font-size: 0.9rem; font-weight: 600;
+            cursor: pointer; transition: 0.3s; text-align: center;
+        }
+        .contact-type-btn:hover { border-color: var(--text-muted); }
+        .contact-type-btn.active-contact { border-color: var(--primary); background: var(--primary-dim); color: var(--primary); }
+
+        .contact-input-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .contact-input-group .upload-form-group { margin-bottom: 0; }
+        @media (max-width: 480px) { .contact-input-group { grid-template-columns: 1fr; } }
+
+        .upload-btn-submit {
+            width: 100%; padding: 15px; background: var(--primary); color: #000;
+            border: none; border-radius: 12px; font-family: var(--font-head);
+            font-size: 1.1rem; font-weight: 700; cursor: pointer;
+            transition: 0.3s; margin-top: 10px;
+        }
+        .upload-btn-submit:hover { box-shadow: 0 0 20px var(--primary-dim); transform: translateY(-2px); }
+
+        .badge-type { display: inline-block; padding: 2px 10px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; margin-top: 4px; }
+        .badge-type.free { background: var(--primary); color: #000; }
+        .badge-type.premium { background: var(--gold); color: #000; }
+        .badge-type.paid { background: var(--danger); color: #fff; }
+    </style>
+</head>
+<body>
+    <!-- 🔐 LOGIN OVERLAY -->
+    <div id="loginOverlay">
+        <div class="login-overlay-box">
+            <i class="fas fa-shield-alt login-overlay-icon"></i>
+            <div class="login-overlay-logo">ACCOUNT SAVING</div>
+            <div class="login-overlay-sub">Secure Account Management</div>
+            
+            <div class="login-input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="loginEmailOverlay" placeholder="Email Address" autocomplete="off">
+            </div>
+            <div class="login-input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="loginPasswordOverlay" placeholder="Password" autocomplete="off">
+            </div>
+            
+            <div id="loginErrorOverlay" class="login-error-msg">Invalid email or password!</div>
+            
+            <button class="login-overlay-btn" id="loginBtnOverlay" onclick="loginFromOverlay()">
+                <i class="fas fa-sign-in-alt"></i> SECURE LOGIN
+            </button>
+            
+            <div class="login-overlay-divider">OR</div>
+
+            <button class="login-google-btn" onclick="googleLoginOverlay()">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" class="google-icon"> LOGIN WITH GOOGLE
+            </button>
+            
+            <div class="login-overlay-footer">
+                <i class="fas fa-lock"></i> Secure 256-Bit Encrypted Connection
+            </div>
+        </div>
+    </div>
+
+    <!-- মূল কন্টেন্ট -->
+    <div id="mainContent" style="display: none;">
+
+        <div class="grid-overlay"></div>
+        <div class="glow-orb"></div>
+
+        <div class="local-toast" id="localToast">
+            <i class="fas fa-info-circle"></i> <span id="localToastMsg">Message</span>
+        </div>
+
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <span class="brand">ACCOUNT SAVING</span>
+            </div>
+            <div class="header-right">
+                <button class="search-btn" onclick="toggleSearch()"><i class="fas fa-search"></i></button>
+            </div>
+        </header>
+
+        <!-- ড্রপডাউন ফিল্টার বার -->
+        <div class="filter-bar" id="filterBar">
+            
+            <div class="dropdown-group">
+                <button class="dropdown-main-btn active" id="banMainBtn" onclick="toggleDropdown('banDropdown')">
+                    <span><i class="fas fa-shield-alt"></i> <span id="banLabel">All</span></span>
+                    <span class="arrow"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="dropdown-menu" id="banDropdown">
+                    <div class="dropdown-item active" data-value="all" onclick="selectFilter('ban','all','banLabel','All')">
+                        🔓 All <span class="check"><i class="fas fa-check"></i></span>
+                    </div>
+                    <div class="dropdown-item" data-value="noban" onclick="selectFilter('ban','noban','banLabel','✅ No Ban')">
+                        ✅ No Ban <span class="check"><i class="fas fa-check"></i></span>
+                    </div>
+                    <div class="dropdown-item" data-value="banned" onclick="selectFilter('ban','banned','banLabel','🚫 Banned')">
+                        🚫 Banned <span class="check"><i class="fas fa-check"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dropdown-group">
+                <button class="dropdown-main-btn active-category" id="catMainBtn" onclick="toggleDropdown('catDropdown')">
+                    <span><i class="fas fa-tag"></i> <span id="catLabel">All</span></span>
+                    <span class="arrow"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="dropdown-menu" id="catDropdown">
+                    <div class="dropdown-item active" data-value="all" onclick="selectFilter('category','all','catLabel','All')">
+                        🎮 All <span class="check"><i class="fas fa-check"></i></span>
+                    </div>
+                    <div class="dropdown-item" data-value="Free Fire" onclick="selectFilter('category','Free Fire','catLabel','Free Fire')">
+                        🔥 Free Fire <span class="check"><i class="fas fa-check"></i></span>
+                    </div>
+                    <div class="dropdown-item" data-value="PUBG" onclick="selectFilter('category','PUBG','catLabel','PUBG')">
+                        🪂 PUBG <span class="check"><i class="fas fa-check"></i></span>
+                    </div>
+                    <div class="dropdown-item" data-value="Blood Strike" onclick="selectFilter('category','Blood Strike','catLabel','Blood Strike')">
+                        💀 Blood Strike <span class="check"><i class="fas fa-check"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dropdown-group">
+                <button class="dropdown-main-btn active-server" id="serverMainBtn" onclick="toggleDropdown('serverDropdown')">
+                    <span><i class="fas fa-globe"></i> <span id="serverLabel">All</span></span>
+                    <span class="arrow"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="dropdown-menu" id="serverDropdown">
+                    <div class="dropdown-item active" data-value="all" onclick="selectFilter('server','all','serverLabel','🌍 All')">
+                        🌍 All <span class="check"><i class="fas fa-check"></i></span>
+                    </div>
+                    <div class="dropdown-item" data-value="Bangladesh" onclick="selectFilter('server','Bangladesh','serverLabel','🇧🇩 Bangladesh')">
+                        🇧🇩 Bangladesh <span class="check"><i class="fas fa-check"></i></span>
+                    </div>
+                    <div class="dropdown-item" data-value="India" onclick="selectFilter('server','India','serverLabel','🇮🇳 India')">
+                        🇮🇳 India <span class="check"><i class="fas fa-check"></i></span>
+                    </div>
+                    <div class="dropdown-item" data-value="Nepal" onclick="selectFilter('server','Nepal','serverLabel','🇳🇵 Nepal')">
+                        🇳🇵 Nepal <span class="check"><i class="fas fa-check"></i></span>
+                    </div>
+                    <div class="dropdown-item" data-value="Pakistan" onclick="selectFilter('server','Pakistan','serverLabel','🇵🇰 Pakistan')">
+                        🇵🇰 Pakistan <span class="check"><i class="fas fa-check"></i></span>
+                    </div>
+                    <div class="dropdown-item" data-value="Singapore" onclick="selectFilter('server','Singapore','serverLabel','🇸🇬 Singapore')">
+                        🇸🇬 Singapore <span class="check"><i class="fas fa-check"></i></span>
+                    </div>
+                    <div class="dropdown-item" data-value="Other" onclick="selectFilter('server','Other','serverLabel','🌐 Other')">
+                        🌐 Other <span class="check"><i class="fas fa-check"></i></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- সার্চ বার -->
+        <div class="search-container" id="searchContainer">
+            <input type="text" class="search-box" id="searchInput" placeholder="Search by title, email, server..." oninput="applyFilters()">
+        </div>
+
+        <!-- ফিড কন্টেইনার -->
+        <div class="feed-container" id="feedContainer">
+            <div class="empty-state" id="emptyState">
+                <i class="fas fa-circle-notch fa-spin"></i>
+                <p>Loading posts...</p>
+            </div>
+        </div>
+
+        <div class="load-more-container" id="loadMoreContainer">
+            <button class="btn-load-more" id="loadMoreBtn" onclick="loadMorePosts()">
+                <i class="fas fa-arrow-down"></i> Load More
+            </button>
+        </div>
+
+        <!-- সাইডবার -->
+        <div class="overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+        <aside class="sidebar" id="sidebar">
+            <i class="fas fa-times close-btn" onclick="toggleSidebar()"></i>
+            <div class="sidebar-logo">ACCOUNT SAVING</div>
+            <div class="sidebar-menu">
+                <a onclick="window.location.href='index.html'"><i class="fas fa-home"></i> Home</a>
+                <a onclick="window.location.href='free-admin.html'"><i class="fas fa-user-shield"></i> Free Admin Panel</a>
+                <a onclick="window.location.href='feedback.html'"><i class="fas fa-comments"></i> Community Feedback</a>
+                <a onclick="window.location.href='details.html'"><i class="fas fa-info-circle"></i> Post Details</a>
+            </div>
+            <button class="login-redirect-btn" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> LOGOUT</button>
+        </aside>
+
+        <!-- ফ্লোটিং প্লাস বাটন -->
+        <div class="fab-container" id="fabContainer" style="display: none;">
+            <button class="fab-btn" id="fabBtn" onclick="openUploadModal()">
+                <i class="fas fa-plus"></i>
+            </button>
+        </div>
+
+        <!-- আপলোড মোডাল -->
+        <div class="upload-modal-overlay" id="uploadModalOverlay">
+            <div class="upload-modal-box">
+                <h2>
+                    <i class="fas fa-cloud-upload-alt"></i> Upload New Post
+                    <button class="close-modal-btn" onclick="closeUploadModal()"><i class="fas fa-times"></i></button>
+                </h2>
+
+                <div class="upload-form-group">
+                    <label>Title</label>
+                    <input type="text" id="postTitle" placeholder="Enter post title">
+                </div>
+
+                <div class="upload-form-group">
+                    <label>Category</label>
+                    <select id="postCategory" onchange="handleCategoryChange()">
+                        <option value="Free Fire">Free Fire</option>
+                        <option value="PUBG">PUBG</option>
+                        <option value="Blood Strike">Blood Strike</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="upload-form-group other-game-box" id="otherGameBox">
+                    <label>Other Game Name</label>
+                    <input type="text" id="otherGameName" placeholder="Enter game name">
+                </div>
+
+                <div class="upload-form-group">
+                    <label>Server</label>
+                    <div class="server-options">
+                        <button class="server-option-btn active-server" onclick="selectServer('Bangladesh', this)">🇧🇩 Bangladesh</button>
+                        <button class="server-option-btn" onclick="selectServer('India', this)">🇮🇳 India</button>
+                        <button class="server-option-btn" onclick="selectServer('Nepal', this)">🇳🇵 Nepal</button>
+                        <button class="server-option-btn" onclick="selectServer('Pakistan', this)">🇵🇰 Pakistan</button>
+                        <button class="server-option-btn" onclick="selectServer('Singapore', this)">🇸🇬 Singapore</button>
+                        <button class="server-option-btn" onclick="selectServer('Other', this)">🌐 Other</button>
+                    </div>
+                    <div class="server-other-box" id="serverOtherBox">
+                        <input type="text" id="serverOtherName" placeholder="Enter server name">
+                    </div>
+                </div>
+
+                <div class="upload-form-group">
+                    <label>Ban Status</label>
+                    <div class="ban-options">
+                        <button class="ban-option-btn active-no-ban" id="noBanBtn" onclick="selectBanStatus(false)">✅ No Ban</button>
+                        <button class="ban-option-btn" id="banBtn" onclick="selectBanStatus(true)">🚫 Banned</button>
+                    </div>
+                </div>
+
+                <div class="upload-form-group">
+                    <label>Email</label>
+                    <input type="email" id="postEmail" placeholder="Enter email">
+                </div>
+
+                <div class="upload-form-group">
+                    <label>Contact Type</label>
+                    <div class="contact-type-grid">
+                        <button class="contact-type-btn active-contact" onclick="selectContactType('facebook', this)">Facebook</button>
+                        <button class="contact-type-btn" onclick="selectContactType('gmail', this)">Gmail</button>
+                        <button class="contact-type-btn" onclick="selectContactType('twitter', this)">Twitter</button>
+                        <button class="contact-type-btn" onclick="selectContactType('phone', this)">Phone</button>
+                    </div>
+                </div>
+
+                <div class="contact-input-group">
+                    <div class="upload-form-group">
+                        <label>Main Contact</label>
+                        <input type="text" id="postMainContact" placeholder="Contact value">
+                    </div>
+                    <div class="upload-form-group">
+                        <label>Recovery Phone</label>
+                        <input type="text" id="postRecoveryPhone" placeholder="Optional">
+                    </div>
+                </div>
+
+                <div class="upload-form-group">
+                    <label>Recovery Email</label>
+                    <input type="email" id="postRecoveryEmail" placeholder="Optional">
+                </div>
+
+                <div class="upload-form-group">
+                    <label>Image</label>
+                    <div class="custom-file-upload">
+                        <label class="custom-file-label" id="fileLabel" for="postImage">Choose Image</label>
+                        <input type="file" id="postImage" accept="image/*" onchange="handleImagePreview(this)">
+                        <img class="upload-preview-img" id="imagePreview" src="" alt="Preview">
+                    </div>
+                </div>
+
+                <button class="upload-btn-submit" id="submitPostBtn" onclick="submitPost()">
+                    <span class="btn-text"><i class="fas fa-check"></i> SUBMIT POST</span>
+                    <span class="spinner"><i class="fas fa-circle-notch fa-spin"></i></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script>
+        // FIREBASE CONFIG (অপরিবর্তিত)
+        const firebaseConfig = {
+            apiKey: "AIzaSyAS3UXXrio_-c9uPbHwpDuTVrP-p8d903w",
+            authDomain: "white-2k-17-v4.firebaseapp.com",
+            databaseURL: "https://white-2k-17-v4-default-rtdb.firebaseio.com",
+            projectId: "white-2k-17-v4",
+            storageBucket: "white-2k-17-v4.firebasestorage.app",
+            messagingSenderId: "180909174928",
+            appId: "1:180909174928:android:148861a87d66c6980ca815"
+        };
+        
+        if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
+        const auth = firebase.auth();
+        const db = firebase.database();
+        const DB_PATH = "MVX_VIP_SERVER_V5";
+
+        let currentUser = null;
+        let allPosts = [];
+        let filteredPosts = [];
+        let displayLimit = 10;
+        let selectedServer = 'Bangladesh';
+        let selectedBanStatus = false;
+        let selectedContactType = 'facebook';
+        let currentFilters = { ban: 'all', category: 'all', server: 'all' };
+        let searchQuery = '';
+        let selectedImageBase64 = '';
+
+        // 🔐 AUTH STATE — আগের রিপো সেশন শেয়ার করে অটো লগইন
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                currentUser = user;
+                document.getElementById('loginOverlay').classList.add('hidden');
+                document.getElementById('mainContent').style.display = 'block';
+                checkAdminAndLoad();
+            } else {
+                currentUser = null;
+                document.getElementById('loginOverlay').classList.remove('hidden');
+                document.getElementById('mainContent').style.display = 'none';
+                const em = document.getElementById('loginEmailOverlay');
+                const pw = document.getElementById('loginPasswordOverlay');
+                if (em) em.value = '';
+                if (pw) pw.value = '';
+            }
+        });
+
+        // 🔐 LOGIN FROM OVERLAY
+        function loginFromOverlay() {
+            const email = document.getElementById('loginEmailOverlay').value.trim();
+            const password = document.getElementById('loginPasswordOverlay').value;
+            const errBox = document.getElementById('loginErrorOverlay');
+            const btn = document.getElementById('loginBtnOverlay');
+
+            errBox.style.display = 'none';
+            if (!email || !password) {
+                errBox.textContent = 'Please enter email and password.';
+                errBox.style.display = 'block';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> LOGGING IN...';
+
+            auth.signInWithEmailAndPassword(email, password)
+                .then(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> SECURE LOGIN';
+                })
+                .catch((err) => {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> SECURE LOGIN';
+                    errBox.textContent = 'Invalid email or password!';
+                    errBox.style.display = 'block';
+                });
+        }
+
+        // 🔐 GOOGLE LOGIN FROM OVERLAY
+        function googleLoginOverlay() {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            auth.signInWithPopup(provider)
+                .then(() => {})
+                .catch((err) => {
+                    const errBox = document.getElementById('loginErrorOverlay');
+                    errBox.textContent = 'Google login failed: ' + err.message;
+                    errBox.style.display = 'block';
+                });
+        }
+
+        // 🔐 LOGOUT
+        function logoutUser() {
+            auth.signOut().then(() => { toggleSidebar(); });
+        }
+
+        // অ্যাডমিন চেক ও ডেটা লোড
+        function checkAdminAndLoad() {
+            db.ref('registered_users/' + currentUser.uid).once('value').then(snap => {
+                let isAdmin = false;
+                if (snap.exists() && snap.val().isAdmin === true) isAdmin = true;
+                if (currentUser.email === "sktausif771@gmail.com") isAdmin = true;
+                document.getElementById('fabContainer').style.display = isAdmin ? 'block' : 'none';
+            });
+            loadPosts();
+        }
+
+        // সাইডবার
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+        }
+
+        // সার্চ
+        function toggleSearch() {
+            const sc = document.getElementById('searchContainer');
+            sc.style.display = sc.style.display === 'block' ? 'none' : 'block';
+            if (sc.style.display === 'block') document.getElementById('searchInput').focus();
+        }
+
+        // ড্রপডাউন
+        function toggleDropdown(id) {
+            const menu = document.getElementById(id);
+            const btn = menu.previousElementSibling;
+            const isOpen = menu.classList.contains('open');
+            document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('open'));
+            document.querySelectorAll('.dropdown-main-btn').forEach(b => b.classList.remove('open'));
+            if (!isOpen) {
+                menu.classList.add('open');
+                btn.classList.add('open');
+            }
+        }
+
+        function selectFilter(type, value, labelId, labelText) {
+            currentFilters[type] = value;
+            document.getElementById(labelId).innerText = labelText;
+            document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('open'));
+            document.querySelectorAll('.dropdown-main-btn').forEach(b => b.classList.remove('open'));
+            applyFilters();
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.dropdown-group')) {
+                document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('open'));
+                document.querySelectorAll('.dropdown-main-btn').forEach(b => b.classList.remove('open'));
+            }
+        });
+
+        // পোস্ট লোড
+        function loadPosts() {
+            db.ref(DB_PATH).on('value', (snap) => {
+                allPosts = [];
+                if (snap.exists()) {
+                    snap.forEach(child => {
+                        allPosts.push({ id: child.key, ...child.val() });
+                    });
+                    allPosts.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                }
+                applyFilters();
+            });
+        }
+
+        function applyFilters() {
+            searchQuery = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+            filteredPosts = allPosts.filter(p => {
+                if (currentFilters.ban === 'banned' && p.isBanned !== true) return false;
+                if (currentFilters.ban === 'noban' && p.isBanned === true) return false;
+                if (currentFilters.category !== 'all' && p.gameCategory !== currentFilters.category) return false;
+                if (currentFilters.server !== 'all' && p.server !== currentFilters.server) return false;
+                if (searchQuery) {
+                    const hay = ((p.title || '') + ' ' + (p.email || '') + ' ' + (p.server || '') + ' ' + (p.gameCategory || '')).toLowerCase();
+                    if (!hay.includes(searchQuery)) return false;
+                }
+                return true;
+            });
+            displayLimit = 10;
+            renderPosts();
+        }
+
+        // NEW: Time ago helper
+        function timeAgo(ts) {
+            if (!ts) return '';
+            const diff = Date.now() - ts;
+            const sec = Math.floor(diff / 1000);
+            if (sec < 60) return 'just now';
+            const min = Math.floor(sec / 60);
+            if (min < 60) return min + ' minutes ago';
+            const hr = Math.floor(min / 60);
+            if (hr < 24) return hr + ' hours ago';
+            const days = Math.floor(hr / 24);
+            if (days < 30) return days + ' days ago';
+            const mo = Math.floor(days / 30);
+            if (mo < 12) return mo + ' months ago';
+            return Math.floor(mo / 12) + ' years ago';
+        }
+
+        // রেন্ডার — শুধু নাম, মেইন জিমেইল, কতদিন আগে
+        function renderPosts() {
+            const container = document.getElementById('feedContainer');
+            container.innerHTML = '';
+
+            if (filteredPosts.length === 0) {
+                container.innerHTML = `<div class="empty-state"><i class="fas fa-inbox"></i><p>No posts found.</p></div>`;
+                document.getElementById('loadMoreContainer').style.display = 'none';
+                return;
+            }
+
+            const slice = filteredPosts.slice(0, displayLimit);
+            slice.forEach(post => {
+                const img = post.imageUrl || 'https://via.placeholder.com/800x450/1a1f2c/00e6b8?text=NO+IMAGE';
+                const banBadge = post.isBanned === true
+                    ? `<span class="ban-badge"><i class="fas fa-ban"></i> BANNED</span>`
+                    : `<span class="noban-badge"><i class="fas fa-check"></i> NO BAN</span>`;
+                const server = post.server || 'N/A';
+                const title = post.title || 'Untitled';
+                const email = post.email || 'N/A';
+                const ago = timeAgo(post.timestamp);
+
+                const card = document.createElement('div');
+                card.className = 'yt-card';
+                card.onclick = () => window.location.href = 'details.html?id=' + post.id;
+                card.innerHTML = `
+                    <div class="yt-banner-wrapper">
+                        ${banBadge}
+                        <img src="${img}" class="yt-banner" alt="banner">
+                        <span class="server-badge"><i class="fas fa-globe"></i> ${server}</span>
+                    </div>
+                    <div class="yt-info">
+                        <div class="yt-text">
+                            <div class="yt-title">${title}</div>
+                            <div class="yt-email-row"><i class="fas fa-envelope"></i> ${email}</div>
+                            <div class="yt-time-row"><i class="far fa-clock"></i> ${ago}</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            const loadMore = document.getElementById('loadMoreContainer');
+            loadMore.style.display = filteredPosts.length > displayLimit ? 'block' : 'none';
+        }
+
+        function loadMorePosts() {
+            displayLimit += 10;
+            renderPosts();
+        }
+
+        // আপলোড মোডাল
+        function openUploadModal() { document.getElementById('uploadModalOverlay').classList.add('active'); }
+        function closeUploadModal() { document.getElementById('uploadModalOverlay').classList.remove('active'); }
+
+        function handleCategoryChange() {
+            const val = document.getElementById('postCategory').value;
+            document.getElementById('otherGameBox').classList.toggle('show', val === 'Other');
+        }
+
+        function selectServer(server, btn) {
+            selectedServer = server;
+            document.querySelectorAll('.server-option-btn').forEach(b => b.classList.remove('active-server'));
+            btn.classList.add('active-server');
+            document.getElementById('serverOtherBox').classList.toggle('show', server === 'Other');
+        }
+
+        function selectBanStatus(isBanned) {
+            selectedBanStatus = isBanned;
+            document.getElementById('noBanBtn').classList.toggle('active-no-ban', !isBanned);
+            document.getElementById('banBtn').classList.toggle('active-ban', isBanned);
+        }
+
+        function selectContactType(type, btn) {
+            selectedContactType = type;
+            document.querySelectorAll('.contact-type-btn').forEach(b => b.classList.remove('active-contact'));
+            btn.classList.add('active-contact');
+        }
+
+        function handleImagePreview(input) {
+            const file = input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                selectedImageBase64 = e.target.result;
+                const prev = document.getElementById('imagePreview');
+                prev.src = selectedImageBase64;
+                prev.classList.add('show');
+                document.getElementById('fileLabel').classList.add('has-image');
+                document.getElementById('fileLabel').innerText = 'Image Selected';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function submitPost() {
+            const title = document.getElementById('postTitle').value.trim();
+            const category = document.getElementById('postCategory').value;
+            const otherGame = document.getElementById('otherGameName').value.trim();
+            const email = document.getElementById('postEmail').value.trim();
+            const mainContact = document.getElementById('postMainContact').value.trim();
+            const recoveryPhone = document.getElementById('postRecoveryPhone').value.trim();
+            const recoveryEmail = document.getElementById('postRecoveryEmail').value.trim();
+            const serverName = selectedServer === 'Other'
+                ? document.getElementById('serverOtherName').value.trim()
+                : selectedServer;
+
+            if (!title) { alert('Title required'); return; }
+            if (category === 'Other' && !otherGame) { alert('Other game name required'); return; }
+            if (!serverName) { alert('Server required'); return; }
+
+            const btn = document.getElementById('submitPostBtn');
+            btn.classList.add('btn-loading');
+            btn.disabled = true;
+
+            const postData = {
+                title: title,
+                gameCategory: category === 'Other' ? otherGame : category,
+                server: serverName,
+                isBanned: selectedBanStatus,
+                email: email,
+                mainContact: mainContact,
+                contactType: selectedContactType,
+                contactValue: mainContact,
+                recoveryPhone: recoveryPhone,
+                recoveryEmail: recoveryEmail,
+                imageUrl: selectedImageBase64,
+                timestamp: Date.now(),
+                creatorUid: currentUser.uid,
+                creatorEmail: currentUser.email
+            };
+
+            db.ref(DB_PATH).push(postData).then(() => {
+                btn.classList.remove('btn-loading');
+                btn.disabled = false;
+                closeUploadModal();
+                alert('Post uploaded!');
+            }).catch(err => {
+                btn.classList.remove('btn-loading');
+                btn.disabled = false;
+                alert('Error: ' + err.message);
+            });
+        }
+    </script>
+</body>
+</html>
