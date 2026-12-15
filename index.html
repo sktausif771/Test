@@ -16,6 +16,7 @@
             --primary: #00e6b8; --primary-dim: rgba(0, 230, 184, 0.15);
             --gold: #ffd700; --gold-dim: rgba(255, 215, 0, 0.15);
             --danger: #ff003c; --danger-dim: rgba(255, 0, 60, 0.15);
+            --social: #00ccff; --social-dim: rgba(0, 204, 255, 0.15);
             --bg-void: #000000; --bg-card: #0c101a; --bg-input: #1a1f2c;
             --text-primary: #ffffff; --text-muted: #9ca3af;
             --glass-bg: rgba(8, 11, 18, 0.8); --glass-border: 1px solid rgba(0, 230, 184, 0.2);
@@ -129,14 +130,8 @@
 
         .server-badge { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-family: var(--font-head); font-weight: 600; letter-spacing: 0.5px; border: 1px solid rgba(255,255,255,0.1); z-index: 2; }
 
-        /* কার্ড অ্যাকশন বাটন (এডিট/ডিলিট) */
         .card-actions { position: absolute; top: 10px; right: 10px; display: flex; gap: 8px; z-index: 5; }
-        .card-act-btn {
-            width: 36px; height: 36px; border-radius: 10px; border: none;
-            display: inline-flex; align-items: center; justify-content: center;
-            cursor: pointer; font-size: 0.9rem; transition: 0.25s;
-            background: rgba(0,0,0,0.7); color: #fff; backdrop-filter: blur(5px);
-        }
+        .card-act-btn { width: 36px; height: 36px; border-radius: 10px; border: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.9rem; transition: 0.25s; background: rgba(0,0,0,0.7); color: #fff; backdrop-filter: blur(5px); }
         .card-act-btn.edit:hover { background: var(--gold); color: #000; }
         .card-act-btn.del:hover { background: var(--danger); color: #fff; }
 
@@ -214,94 +209,57 @@
         .upload-btn-submit { width: 100%; padding: 15px; background: var(--primary); color: #000; border: none; border-radius: 12px; font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: 0.3s; margin-top: 10px; }
         .upload-btn-submit:hover { box-shadow: 0 0 20px var(--primary-dim); transform: translateY(-2px); }
 
-        /* ====== Others চিপ তালিকা + +Others বাটন ====== */
         .others-section { margin-bottom: 15px; }
         .others-chips { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-        .other-chip {
-            display: flex; align-items: center; justify-content: space-between;
-            background: var(--bg-input); border: 1px solid #2a2f3d;
-            border-radius: 10px; padding: 10px 12px; gap: 10px;
-        }
+        .other-chip { display: flex; align-items: center; justify-content: space-between; background: var(--bg-input); border: 1px solid #2a2f3d; border-radius: 10px; padding: 10px 12px; gap: 10px; }
+        .other-chip.social { border-color: rgba(0, 204, 255, 0.4); }
         .other-chip-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
         .other-chip-key { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+        .other-chip.social .other-chip-key { color: var(--social); }
         .other-chip-val { font-size: 0.92rem; color: #fff; font-weight: 600; word-break: break-word; }
-        .other-chip-remove {
-            background: var(--danger-dim); border: 1px solid var(--danger);
-            color: var(--danger); width: 34px; height: 34px; border-radius: 8px;
-            cursor: pointer; flex-shrink: 0; transition: 0.25s;
-        }
+        .other-chip-remove { background: var(--danger-dim); border: 1px solid var(--danger); color: var(--danger); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; flex-shrink: 0; transition: 0.25s; }
         .other-chip-remove:hover { background: var(--danger); color: #fff; }
 
-        .add-other-btn {
-            width: 100%; padding: 13px; background: transparent;
-            border: 2px dashed var(--primary); color: var(--primary);
-            border-radius: 12px; font-family: var(--font-head);
-            font-size: 1.05rem; font-weight: 700; cursor: pointer;
-            transition: 0.25s; display: flex; align-items: center; justify-content: center; gap: 8px;
-        }
+        .add-other-btn { width: 100%; padding: 13px; background: transparent; border: 2px dashed var(--primary); color: var(--primary); border-radius: 12px; font-family: var(--font-head); font-size: 1.05rem; font-weight: 700; cursor: pointer; transition: 0.25s; display: flex; align-items: center; justify-content: center; gap: 8px; }
         .add-other-btn:hover { background: var(--primary-dim); }
 
-        /* ====== Others ট্যাব/মোডাল ====== */
-        .others-tab-overlay {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.88);
-            backdrop-filter: blur(6px); z-index: 20000;
-            display: none; align-items: center; justify-content: center; padding: 16px;
-        }
+        .others-tab-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.88); backdrop-filter: blur(6px); z-index: 20000; display: none; align-items: center; justify-content: center; padding: 16px; }
         .others-tab-overlay.active { display: flex; }
-        .others-tab-box {
-            background: var(--bg-card); border: 1px solid var(--primary);
-            border-radius: 18px; width: 100%; max-width: 680px;
-            max-height: 88vh; display: flex; flex-direction: column;
-            overflow: hidden; box-shadow: 0 0 50px var(--primary-dim);
-            animation: fadeInUp 0.3s ease;
-        }
-        .others-tab-header {
-            display: flex; align-items: center; gap: 10px;
-            padding: 16px 20px; border-bottom: 1px solid #263043;
-            color: var(--primary); font-family: var(--font-head);
-            font-size: 1.15rem; font-weight: 700;
-        }
-        .others-tab-header button {
-            margin-left: auto; background: none; border: none;
-            color: var(--text-muted); font-size: 1.4rem; cursor: pointer;
-        }
+        .others-tab-box { background: var(--bg-card); border: 1px solid var(--primary); border-radius: 18px; width: 100%; max-width: 680px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 0 50px var(--primary-dim); animation: fadeInUp 0.3s ease; }
+        .others-tab-header { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid #263043; color: var(--primary); font-family: var(--font-head); font-size: 1.15rem; font-weight: 700; }
+        .others-tab-header button { margin-left: auto; background: none; border: none; color: var(--text-muted); font-size: 1.4rem; cursor: pointer; }
         .others-tab-body { display: flex; flex: 1; min-height: 0; }
-        .others-side-menu {
-            width: 190px; flex-shrink: 0; border-right: 1px solid #263043;
-            overflow-y: auto; padding: 10px; background: rgba(0,0,0,0.25);
-        }
+        .others-side-menu { width: 200px; flex-shrink: 0; border-right: 1px solid #263043; overflow-y: auto; padding: 10px; background: rgba(0,0,0,0.25); }
         .others-side-menu::-webkit-scrollbar { width: 4px; }
         .others-side-menu::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
-        .side-type-btn {
-            width: 100%; text-align: left; padding: 10px 12px;
-            background: transparent; border: none; border-radius: 8px;
-            color: var(--text-muted); font-family: var(--font-body);
-            font-size: 0.88rem; font-weight: 600; cursor: pointer;
-            display: flex; align-items: center; gap: 8px; transition: 0.2s;
+
+        .side-group-title {
+            font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;
+            letter-spacing: 1.5px; font-weight: 800; padding: 10px 12px 6px 12px;
+            margin-top: 6px; border-top: 1px solid #1f2635;
         }
+        .side-group-title.social { color: var(--social); border-top-color: rgba(0, 204, 255, 0.25); }
+
+        .side-type-btn { width: 100%; text-align: left; padding: 10px 12px; background: transparent; border: none; border-radius: 8px; color: var(--text-muted); font-family: var(--font-body); font-size: 0.88rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.2s; }
         .side-type-btn:hover { background: var(--bg-input); color: #fff; }
         .side-type-btn.active { background: var(--primary-dim); color: var(--primary); }
+        .side-type-btn.social-type.active { background: var(--social-dim); color: var(--social); }
+
         .others-tab-content { flex: 1; padding: 18px; overflow-y: auto; }
         .others-tab-content label { display: block; color: var(--text-muted); font-size: 0.82rem; margin-bottom: 6px; font-weight: 600; }
-        .others-tab-content input {
-            width: 100%; padding: 12px 14px; background: var(--bg-input);
-            border: 1px solid #333; border-radius: 10px; color: #fff;
-            font-family: var(--font-body); font-size: 1rem; outline: none;
-            margin-bottom: 14px;
-        }
+        .others-tab-content input { width: 100%; padding: 12px 14px; background: var(--bg-input); border: 1px solid #333; border-radius: 10px; color: #fff; font-family: var(--font-body); font-size: 1rem; outline: none; margin-bottom: 14px; }
         .others-tab-content input:focus { border-color: var(--primary); }
-        .others-add-confirm {
-            width: 100%; padding: 14px; background: var(--primary);
-            color: #000; border: none; border-radius: 10px;
-            font-family: var(--font-head); font-size: 1rem; font-weight: 700;
-            cursor: pointer; transition: 0.25s;
-        }
+        .others-add-confirm { width: 100%; padding: 14px; background: var(--primary); color: #000; border: none; border-radius: 10px; font-family: var(--font-head); font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.25s; }
         .others-add-confirm:hover { box-shadow: 0 0 20px var(--primary-dim); }
-        .selected-type-hint { font-size: 0.78rem; color: var(--primary); margin-bottom: 10px; }
+        .selected-type-hint { font-size: 0.78rem; color: var(--primary); margin-bottom: 10px; font-weight: 600; }
+        .selected-type-hint.social { color: var(--social); }
+
+        .others-tab-content input[readonly] { background: #10151f; color: var(--text-muted); border-style: dashed; }
 
         @media (max-width: 540px) {
             .others-tab-body { flex-direction: column; }
-            .others-side-menu { width: 100%; border-right: none; border-bottom: 1px solid #263043; display: flex; gap: 6px; overflow-x: auto; padding: 10px; }
+            .others-side-menu { width: 100%; border-right: none; border-bottom: 1px solid #263043; display: flex; gap: 6px; overflow-x: auto; padding: 10px; align-items: center; }
+            .side-group-title { display: none; }
             .side-type-btn { white-space: nowrap; width: auto; }
         }
     </style>
@@ -418,7 +376,6 @@
             </button>
         </div>
 
-        <!-- সাইডবার (Free Admin Panel ও Post Details বাদ) -->
         <div class="overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
         <aside class="sidebar" id="sidebar">
             <i class="fas fa-times close-btn" onclick="toggleSidebar()"></i>
@@ -436,7 +393,6 @@
             </button>
         </div>
 
-        <!-- আপলোড/এডিট মোডাল -->
         <div class="upload-modal-overlay" id="uploadModalOverlay">
             <div class="upload-modal-box">
                 <h2>
@@ -518,7 +474,6 @@
                     <input type="email" id="postRecoveryEmail" placeholder="Optional">
                 </div>
 
-                <!-- নতুন Others সেকশন -->
                 <div class="others-section">
                     <label style="display:block; color:var(--text-muted); font-size:0.85rem; margin-bottom:8px; font-weight:600;">Others (Extra Passwords / Codes / Emails / Phone / Social)</label>
                     <div class="others-chips" id="othersChips"></div>
@@ -542,7 +497,6 @@
         </div>
     </div>
 
-    <!-- Others ট্যাব/মোডাল -->
     <div class="others-tab-overlay" id="othersTabOverlay">
         <div class="others-tab-box">
             <div class="others-tab-header">
@@ -554,7 +508,7 @@
                 <div class="others-tab-content">
                     <div class="selected-type-hint" id="selectedTypeHint">Selected: —</div>
                     <label>Name / Label</label>
-                    <input type="text" id="otherLabelInput" placeholder="Auto name">
+                    <input type="text" id="otherLabelInput" placeholder="Auto name" readonly>
                     <label>Value</label>
                     <input type="text" id="otherValueInput" placeholder="Enter value">
                     <button class="others-add-confirm" onclick="confirmAddOther()"><i class="fas fa-plus"></i> Add to Post</button>
@@ -596,27 +550,33 @@
         let selectedImageBase64 = '';
         let editingPostId = null;
 
-        // Others builder state
-        let currentOthers = []; // [{ key, value }]
+        let currentOthers = [];
         let selectedOtherType = null;
         let otherTypeCounters = {};
 
+        // গ্রুপ: social = Social Media (আলাদা রঙ ও লেবেল), general = Password/Pin/Code/Game etc.
         const OTHER_TYPES = [
-            { id: 'password', label: 'Password', icon: 'fa-key' },
-            { id: 'phone', label: 'Phone Number', icon: 'fa-phone' },
-            { id: 'pin', label: 'Pin Code', icon: 'fa-lock' },
-            { id: 'email', label: 'Email', icon: 'fa-envelope' },
-            { id: 'recovery_email', label: 'Recovery Email', icon: 'fa-envelope-open-text' },
-            { id: 'recovery_phone', label: 'Recovery Phone', icon: 'fa-phone-volume' },
-            { id: 'facebook', label: 'Facebook', icon: 'fa-facebook' },
-            { id: 'gmail', label: 'Gmail', icon: 'fa-google' },
-            { id: 'twitter', label: 'Twitter', icon: 'fa-twitter' },
-            { id: 'youtube', label: 'YouTube Channel', icon: 'fa-youtube' },
-            { id: 'fb_page', label: 'Facebook Page', icon: 'fa-flag' },
-            { id: 'tiktok', label: 'TikTok ID', icon: 'fa-tiktok' },
-            { id: 'game_id', label: 'Game ID', icon: 'fa-gamepad' },
-            { id: 'code', label: 'Code', icon: 'fa-hashtag' },
-            { id: 'custom', label: 'Custom', icon: 'fa-pen' }
+            // SOCIAL MEDIA গ্রুপ
+            { id: 'facebook', label: 'Facebook ID', group: 'social', icon: 'fa-facebook' },
+            { id: 'fb_page', label: 'Facebook Page', group: 'social', icon: 'fa-flag' },
+            { id: 'tiktok', label: 'TikTok ID', group: 'social', icon: 'fa-tiktok' },
+            { id: 'youtube', label: 'YouTube Channel', group: 'social', icon: 'fa-youtube' },
+            { id: 'twitter', label: 'Twitter ID', group: 'social', icon: 'fa-twitter' },
+            { id: 'gmail', label: 'Gmail', group: 'social', icon: 'fa-google' },
+            { id: 'instagram', label: 'Instagram ID', group: 'social', icon: 'fa-instagram' },
+            { id: 'telegram', label: 'Telegram', group: 'social', icon: 'fa-telegram' },
+            { id: 'discord', label: 'Discord', group: 'social', icon: 'fa-discord' },
+
+            // GENERAL / CREDENTIAL / GAME গ্রুপ
+            { id: 'password', label: 'Password', group: 'general', icon: 'fa-key' },
+            { id: 'pin', label: 'Pin Code', group: 'general', icon: 'fa-lock' },
+            { id: 'code', label: 'Code', group: 'general', icon: 'fa-hashtag' },
+            { id: 'phone', label: 'Phone Number', group: 'general', icon: 'fa-phone' },
+            { id: 'email', label: 'Email', group: 'general', icon: 'fa-envelope' },
+            { id: 'recovery_email', label: 'Recovery Email', group: 'general', icon: 'fa-envelope-open-text' },
+            { id: 'recovery_phone', label: 'Recovery Phone', group: 'general', icon: 'fa-phone-volume' },
+            { id: 'game_id', label: 'Game ID', group: 'general', icon: 'fa-gamepad' },
+            { id: 'custom', label: 'Custom', group: 'general', icon: 'fa-pen' }
         ];
 
         auth.onAuthStateChanged((user) => {
@@ -830,14 +790,25 @@
             }).catch(err => alert('Error: ' + err.message));
         }
 
-        // ============ Others ট্যাব লজিক ============
+        // ============ Others ট্যাব (Social + General আলাদা গ্রুপ) ============
         function renderOthersSideMenu() {
             const menu = document.getElementById('othersSideMenu');
-            menu.innerHTML = OTHER_TYPES.map(t => `
-                <button class="side-type-btn ${selectedOtherType === t.id ? 'active' : ''}" onclick="selectOtherType('${t.id}')">
+            const socialTypes = OTHER_TYPES.filter(t => t.group === 'social');
+            const generalTypes = OTHER_TYPES.filter(t => t.group === 'general');
+
+            let html = `<div class="side-group-title social"><i class="fas fa-share-alt"></i> SOCIAL MEDIA</div>`;
+            socialTypes.forEach(t => {
+                html += `<button class="side-type-btn social-type ${selectedOtherType === t.id ? 'active' : ''}" onclick="selectOtherType('${t.id}')">
                     <i class="fas ${t.icon}"></i> ${t.label}
-                </button>
-            `).join('');
+                </button>`;
+            });
+            html += `<div class="side-group-title"><i class="fas fa-gamepad"></i> PASSWORDS / CODES / GAMES</div>`;
+            generalTypes.forEach(t => {
+                html += `<button class="side-type-btn ${selectedOtherType === t.id ? 'active' : ''}" onclick="selectOtherType('${t.id}')">
+                    <i class="fas ${t.icon}"></i> ${t.label}
+                </button>`;
+            });
+            menu.innerHTML = html;
         }
 
         function selectOtherType(typeId) {
@@ -845,13 +816,17 @@
             renderOthersSideMenu();
             const t = OTHER_TYPES.find(x => x.id === typeId);
             const hint = document.getElementById('selectedTypeHint');
-            hint.textContent = 'Selected: ' + (t ? t.label : '—');
+            hint.classList.toggle('social', t && t.group === 'social');
+            hint.textContent = 'Selected: ' + (t ? t.label : '—') + (t && t.group === 'social' ? ' (Social Media)' : '');
+
             const labelInput = document.getElementById('otherLabelInput');
             const nextNum = (otherTypeCounters[typeId] || 0) + 1;
             if (typeId === 'custom') {
+                labelInput.readOnly = false;
                 labelInput.value = '';
                 labelInput.placeholder = 'Enter custom name';
             } else {
+                labelInput.readOnly = true;
                 labelInput.value = `${t ? t.label : 'Other'} ${nextNum}`;
             }
             document.getElementById('otherValueInput').value = '';
@@ -862,7 +837,6 @@
             selectedOtherType = null;
             otherTypeCounters = {};
             currentOthers.forEach(o => {
-                // kasar counter berdasarkan label prefix
                 const t = OTHER_TYPES.find(x => x.label.toLowerCase() === (o.key || '').toLowerCase().replace(/\s\d+$/, ''));
                 if (t) {
                     const m = (o.key || '').match(/(\d+)$/);
@@ -870,7 +844,9 @@
                 }
             });
             renderOthersSideMenu();
+            document.getElementById('selectedTypeHint').classList.remove('social');
             document.getElementById('selectedTypeHint').textContent = 'Selected: —';
+            document.getElementById('otherLabelInput').readOnly = true;
             document.getElementById('otherLabelInput').value = '';
             document.getElementById('otherLabelInput').placeholder = 'Auto name';
             document.getElementById('otherValueInput').value = '';
@@ -890,8 +866,11 @@
                 const num = (otherTypeCounters[selectedOtherType] || 0) + 1;
                 label = typeObj ? `${typeObj.label} ${num}` : `Others ${num}`;
             }
-            currentOthers.push({ key: label, value: val });
-            // update counter
+            currentOthers.push({
+                key: label,
+                value: val,
+                group: typeObj ? typeObj.group : 'general'
+            });
             const m = label.match(/(\d+)$/);
             if (m) otherTypeCounters[selectedOtherType] = Math.max(otherTypeCounters[selectedOtherType] || 0, parseInt(m[1]));
             else otherTypeCounters[selectedOtherType] = (otherTypeCounters[selectedOtherType] || 0) + 1;
@@ -907,9 +886,9 @@
                 return;
             }
             box.innerHTML = currentOthers.map((o, i) => `
-                <div class="other-chip">
+                <div class="other-chip ${o.group === 'social' ? 'social' : ''}">
                     <div class="other-chip-left">
-                        <span class="other-chip-key">${escapeHtml(o.key)}</span>
+                        <span class="other-chip-key">${o.group === 'social' ? 'SOCIAL MEDIA' : 'OTHERS'} • ${escapeHtml(o.key)}</span>
                         <span class="other-chip-val">${escapeHtml(o.value)}</span>
                     </div>
                     <button class="other-chip-remove" onclick="removeOtherItem(${i})" title="Remove"><i class="fas fa-times"></i></button>
@@ -1019,16 +998,17 @@
                 document.getElementById('fileLabel').innerText = 'Image Selected';
             }
 
-            // পুরনো others লোড
             currentOthers = [];
             if (post.others && typeof post.others === 'object') {
                 Object.values(post.others).forEach(o => {
-                    if (o && o.value) currentOthers.push({ key: o.key || 'Others', value: o.value });
+                    if (o && o.value) {
+                        const typeObj = OTHER_TYPES.find(x => x.label.toLowerCase() === (o.key || '').toLowerCase().replace(/\s\d+$/, ''));
+                        currentOthers.push({ key: o.key || 'Others', value: o.value, group: o.group || (typeObj ? typeObj.group : 'general') });
+                    }
                 });
             }
-            // পুরনো recovery ইত্যাদি others-এ যোগ (দৃশ্যমান রাখতে)
-            if (post.recoveryPhone) currentOthers.push({ key: 'Recovery Phone', value: post.recoveryPhone });
-            if (post.recoveryEmail) currentOthers.push({ key: 'Recovery Email', value: post.recoveryEmail });
+            if (post.recoveryPhone) currentOthers.push({ key: 'Recovery Phone', value: post.recoveryPhone, group: 'general' });
+            if (post.recoveryEmail) currentOthers.push({ key: 'Recovery Email', value: post.recoveryEmail, group: 'general' });
             renderOthersChips();
 
             document.getElementById('uploadModalOverlay').classList.add('active');
@@ -1089,10 +1069,9 @@
             if (category === 'Other' && !otherGame) { alert('Other game name required'); return; }
             if (!serverName) { alert('Server required'); return; }
 
-            // others map
             const othersMap = {};
             currentOthers.forEach((o, i) => {
-                othersMap['o' + Date.now() + '_' + i] = { key: o.key, value: o.value };
+                othersMap['o' + Date.now() + '_' + i] = { key: o.key, value: o.value, group: o.group || 'general' };
             });
 
             const btn = document.getElementById('submitPostBtn');
@@ -1136,7 +1115,6 @@
             });
         }
 
-        // Toast
         function showToast(msg, type = 'success') {
             const t = document.getElementById('localToast');
             t.style.borderLeftColor = type === 'error' ? 'var(--danger)' : 'var(--primary)';
