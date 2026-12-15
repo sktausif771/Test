@@ -42,99 +42,53 @@
         }
         .post-title { font-size: 2rem; font-weight: 700; color: var(--primary); margin-bottom: 12px; word-break: break-word; text-shadow: 0 0 25px var(--primary-dim); }
         .post-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.9rem; color: var(--text-muted); font-family: 'Share Tech Mono', monospace; }
-        .meta-tag {
-            background: var(--bg-input); padding: 7px 14px; border-radius: 10px;
-            border: 1px solid #2a2f3d; display: inline-flex; align-items: center; gap: 7px;
-        }
+        .meta-tag { background: var(--bg-input); padding: 7px 14px; border-radius: 10px; border: 1px solid #2a2f3d; display: inline-flex; align-items: center; gap: 7px; }
         .meta-tag i { color: var(--primary); }
 
-        .ban-badge-detail {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 7px 16px; border-radius: 10px; font-size: 0.85rem;
-            font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
-        }
+        .ban-badge-detail { display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
         .ban-badge-detail.banned { background: var(--danger); color: #fff; box-shadow: 0 0 20px var(--danger-dim); }
         .ban-badge-detail.noban { background: var(--primary); color: #000; box-shadow: 0 0 20px var(--primary-dim); }
 
         .image-section { margin-bottom: 30px; }
-        .section-title {
-            font-family: var(--font-head); font-size: 1.05rem; margin-bottom: 12px;
-            display: flex; align-items: center; gap: 10px; color: var(--text-muted);
-            letter-spacing: 1px; text-transform: uppercase;
-        }
+        .section-title { font-family: var(--font-head); font-size: 1.05rem; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
         .section-title i { color: var(--primary); }
-        .main-image {
-            width: 100%; border-radius: 16px; border: var(--glass-border);
-            background: var(--bg-card); box-shadow: 0 12px 30px rgba(0,0,0,0.45);
-            transition: transform 0.3s ease;
-        }
+        .main-image { width: 100%; border-radius: 16px; border: var(--glass-border); background: var(--bg-card); box-shadow: 0 12px 30px rgba(0,0,0,0.45); transition: transform 0.3s ease; }
         .main-image:hover { transform: scale(1.01); }
 
-        .info-section {
-            background: var(--bg-card); padding: 22px 20px; border-radius: 18px;
-            border: var(--glass-border); margin-bottom: 24px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-        }
-        .info-row {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 15px 0; border-bottom: 1px solid #1c2230; gap: 12px;
-        }
+        .info-section { background: var(--bg-card); padding: 22px 20px; border-radius: 18px; border: var(--glass-border); margin-bottom: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+        .info-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #1c2230; gap: 12px; }
         .info-row:last-child { border-bottom: none; }
-        .info-label {
-            color: var(--text-muted); font-weight: 500; font-size: 0.95rem;
-            display: flex; align-items: center; gap: 10px; flex-shrink: 0;
-        }
+        .info-label { color: var(--text-muted); font-weight: 500; font-size: 0.95rem; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
         .info-label i { color: var(--primary); width: 20px; text-align: center; font-size: 1rem; }
         .info-value-wrap { display: flex; align-items: center; gap: 10px; justify-content: flex-end; flex-wrap: wrap; max-width: 68%; }
-        .info-value {
-            color: var(--text-primary); font-weight: 600; text-align: right;
-            word-break: break-word; font-size: 0.98rem;
-        }
+        .info-value { color: var(--text-primary); font-weight: 600; text-align: right; word-break: break-word; font-size: 0.98rem; }
         .info-value .server-tag { color: var(--primary); font-weight: 700; }
-        .info-value .recovery-tag { color: var(--gold); font-size: 0.9rem; font-weight: 600; }
-        .info-value .contact-type-badge {
-            font-size: 0.7rem; color: var(--text-muted); background: var(--bg-input);
-            padding: 3px 10px; border-radius: 12px; border: 1px solid #333;
-            display: inline-block; margin-left: 6px;
-        }
+        .info-value .contact-type-badge { font-size: 0.7rem; color: var(--text-muted); background: var(--bg-input); padding: 3px 10px; border-radius: 12px; border: 1px solid #333; display: inline-block; margin-left: 6px; }
 
-        /* Copy button */
-        .copy-btn {
-            background: rgba(0, 230, 184, 0.12); border: 1px solid rgba(0, 230, 184, 0.35);
-            color: var(--primary); width: 36px; height: 36px; border-radius: 10px;
-            display: inline-flex; align-items: center; justify-content: center;
-            cursor: pointer; transition: 0.25s; flex-shrink: 0; font-size: 0.9rem;
-        }
+        .copy-btn { background: rgba(0, 230, 184, 0.12); border: 1px solid rgba(0, 230, 184, 0.35); color: var(--primary); width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.25s; flex-shrink: 0; font-size: 0.9rem; }
         .copy-btn:hover { background: var(--primary); color: #000; box-shadow: 0 0 15px var(--primary-dim); }
         .copy-btn:active { transform: scale(0.92); }
         .copy-btn.copied { background: var(--primary); color: #000; }
 
-        /* Others list */
         .others-list { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
-        .other-card {
-            background: var(--bg-input); border: 1px solid #2a2f3d; border-radius: 14px;
-            padding: 14px 16px; display: flex; justify-content: space-between;
-            align-items: center; gap: 14px; transition: 0.25s;
-        }
+        .other-card { background: var(--bg-input); border: 1px solid #2a2f3d; border-radius: 14px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 14px; transition: 0.25s; }
         .other-card:hover { border-color: var(--primary); box-shadow: 0 0 18px rgba(0, 230, 184, 0.12); }
         .other-left { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
         .other-key { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
         .other-val { font-size: 1rem; color: var(--text-primary); font-weight: 600; word-break: break-word; }
-
         .empty-others { color: var(--text-muted); font-size: 0.9rem; padding: 10px 0; }
 
-        /* Toast */
         .toast-container { position: fixed; top: 80px; right: 20px; z-index: 9999; }
-        .toast {
-            background: var(--bg-input); border-left: 4px solid var(--primary);
-            padding: 14px 18px; margin-bottom: 10px; border-radius: 10px;
-            display: flex; gap: 10px; align-items: center; animation: slideIn 0.3s;
-            box-shadow: 0 8px 22px rgba(0,0,0,0.6); font-weight: 500;
-        }
+        .toast { background: var(--bg-input); border-left: 4px solid var(--primary); padding: 14px 18px; margin-bottom: 10px; border-radius: 10px; display: flex; gap: 10px; align-items: center; animation: slideIn 0.3s; box-shadow: 0 8px 22px rgba(0,0,0,0.6); font-weight: 500; }
         @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 
         .loader { text-align: center; padding: 50px; color: var(--primary); font-family: var(--font-head); font-size: 1.5rem; animation: pulse 1.5s infinite; }
         @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+        .error-box { text-align: center; padding: 60px 20px; }
+        .error-box i { font-size: 3.5rem; color: var(--danger); margin-bottom: 16px; }
+        .error-box p { color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem; }
+        .error-box a { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; background: var(--primary); color: #000; text-decoration: none; border-radius: 10px; font-family: var(--font-head); font-weight: 700; }
 
         @media (max-width: 480px) {
             .info-row { flex-direction: column; align-items: flex-start; }
@@ -180,6 +134,8 @@
         const urlParams = new URLSearchParams(window.location.search);
         const postId = urlParams.get('id');
         let postData = null;
+        let currentUser = null;
+        let isAdmin = false;
 
         function showToast(msg, type='success') {
             const tc = document.getElementById('toastContainer');
@@ -194,6 +150,18 @@
         function escapeHtml(s) {
             if (s === null || s === undefined) return '';
             return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+
+        function fallbackCopy(text, done) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch(e) {}
+            ta.remove();
+            done();
         }
 
         function copyText(text, btn) {
@@ -215,42 +183,60 @@
                 fallbackCopy(text, done);
             }
         }
-        function fallbackCopy(text, done) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand('copy'); } catch(e) {}
-            ta.remove();
-            done();
-        }
 
         function copyBtn(text) {
             const safe = escapeHtml(text).replace(/'/g, "&#39;");
             return `<button class="copy-btn" onclick="copyText('${safe.replace(/\\/g,'\\\\')}', this)" title="Copy"><i class="fas fa-copy"></i></button>`;
         }
 
-        auth.onAuthStateChanged(() => {
+        auth.onAuthStateChanged((user) => {
+            currentUser = user;
             if (!postId) {
-                document.getElementById('mainContent').innerHTML = `<div class="loader" style="color:var(--danger)"><i class="fas fa-exclamation-triangle"></i> ERROR: POST ID NOT FOUND</div>`;
+                document.getElementById('mainContent').innerHTML = `
+                    <div class="error-box">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>No Post ID found. Please open a post from the home feed.</p>
+                        <a href="index.html"><i class="fas fa-home"></i> Go Home</a>
+                    </div>
+                `;
                 return;
             }
-            loadPostData();
+            db.ref('registered_users/' + user?.uid).once('value').then(snap => {
+                isAdmin = false;
+                if (snap.exists() && snap.val().isAdmin === true) isAdmin = true;
+                if (user && user.email === "sktausif771@gmail.com") isAdmin = true;
+                loadPostData();
+            }).catch(() => loadPostData());
         });
 
         function loadPostData() {
             database.ref(`${DB_PATH}/${postId}`).once('value').then(snapshot => {
                 if (!snapshot.exists()) {
-                    document.getElementById('mainContent').innerHTML = `<div class="loader" style="color:var(--danger)"><i class="fas fa-search-minus"></i> ERROR: POST NOT FOUND</div>`;
+                    document.getElementById('mainContent').innerHTML = `
+                        <div class="error-box">
+                            <i class="fas fa-search-minus"></i>
+                            <p>Post not found. It may have been deleted.</p>
+                            <a href="index.html"><i class="fas fa-home"></i> Go Home</a>
+                        </div>
+                    `;
                     return;
                 }
                 postData = snapshot.val();
                 renderPage();
             }).catch(() => {
-                document.getElementById('mainContent').innerHTML = `<div class="loader" style="color:var(--danger)"><i class="fas fa-wifi"></i> DATABASE ERROR</div>`;
+                document.getElementById('mainContent').innerHTML = `
+                    <div class="error-box">
+                        <i class="fas fa-wifi"></i>
+                        <p>Database error. Check your connection.</p>
+                        <a href="index.html"><i class="fas fa-home"></i> Go Home</a>
+                    </div>
+                `;
             });
+        }
+
+        function canManage() {
+            if (!currentUser || !postData) return false;
+            return isAdmin || postData.creatorUid === currentUser.uid;
         }
 
         function buildOtherRows(container) {
@@ -260,7 +246,6 @@
                     if (o && o.value) others.push({ key: o.key || 'Others', value: o.value });
                 });
             }
-            // পুরনো ফিল্ডগুলো (backward compatibility) Others হিসেবে দেখানো
             const legacy = [
                 { key: 'Password', value: postData.password },
                 { key: 'Code', value: postData.code },
@@ -309,6 +294,17 @@
             const mainContact = postData.mainContact || postData.contactValue || 'N/A';
             const email = postData.email || 'N/A';
 
+            const manage = canManage();
+            const actionsHtml = manage ? `
+                <div style="display:flex; gap:10px; margin-top:18px;">
+                    <button onclick="goEdit()" style="flex:1; padding:13px; background:var(--gold-dim); border:1px solid var(--gold); color:var(--gold); border-radius:10px; font-family:var(--font-head); font-weight:700; font-size:1rem; cursor:pointer;">
+                        <i class="fas fa-pen"></i> EDIT
+                    </button>
+                    <button onclick="deleteCurrentPost()" style="flex:1; padding:13px; background:var(--danger-dim); border:1px solid var(--danger); color:var(--danger); border-radius:10px; font-family:var(--font-head); font-weight:700; font-size:1rem; cursor:pointer;">
+                        <i class="fas fa-trash"></i> DELETE
+                    </button>
+                </div>` : '';
+
             container.innerHTML = `
                 <div class="post-header">
                     <h1 class="post-title">${escapeHtml(postData.title || 'Untitled')}</h1>
@@ -318,6 +314,7 @@
                         <span class="meta-tag"><i class="fas fa-globe"></i> ${escapeHtml(serverText)}</span>
                         ${banBadgeHTML}
                     </div>
+                    ${actionsHtml}
                 </div>
 
                 <div class="image-section">
@@ -366,6 +363,20 @@
             `;
 
             buildOtherRows(document.getElementById('othersList'));
+        }
+
+        function goEdit() {
+            // index.html-এ এডিট করতে পাঠানোর জন্য simplemente index.html-এ ফিরে যাই,
+            // অথবা চাইলে query param পাঠাতে পারি। এখানে edit=postId পাঠাই।
+            window.location.href = 'index.html?edit=' + postId;
+        }
+
+        function deleteCurrentPost() {
+            if (!confirm('Delete this post? This cannot be undone.')) return;
+            database.ref(`${DB_PATH}/${postId}`).remove().then(() => {
+                showToast('Post deleted');
+                setTimeout(() => window.location.href = 'index.html', 900);
+            }).catch(err => showToast('Delete failed: ' + err.message, 'error'));
         }
     </script>
 </body>

@@ -45,46 +45,25 @@
             border-radius: 24px; box-shadow: 0 0 60px var(--primary-dim);
             animation: fadeInUp 0.6s ease;
         }
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(40px) scale(0.95); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
         .login-overlay-logo { font-family: 'Orbitron', sans-serif; font-size: 2.8rem; font-weight: 900; color: var(--primary); text-shadow: 0 0 30px var(--primary-dim); margin-bottom: 5px; letter-spacing: 2px; }
         .login-overlay-sub { color: var(--text-muted); font-size: 1rem; margin-bottom: 30px; font-weight: 500; letter-spacing: 1px; }
         .login-overlay-icon { font-size: 4rem; color: var(--primary); margin-bottom: 15px; display: block; animation: pulseGlow 2s infinite; }
-        @keyframes pulseGlow {
-            0%, 100% { text-shadow: 0 0 20px var(--primary-dim); transform: scale(1); }
-            50% { text-shadow: 0 0 50px var(--primary); transform: scale(1.05); }
-        }
+        @keyframes pulseGlow { 0%, 100% { text-shadow: 0 0 20px var(--primary-dim); transform: scale(1); } 50% { text-shadow: 0 0 50px var(--primary); transform: scale(1.05); } }
 
         .login-input-group { margin-bottom: 18px; text-align: left; position: relative; }
         .login-input-group i { position: absolute; top: 50%; left: 15px; transform: translateY(-50%); color: var(--text-muted); font-size: 1.1rem; }
-        .login-input-group input {
-            width: 100%; padding: 15px 15px 15px 45px; background: var(--bg-input);
-            border: 1px solid #333; border-radius: 12px; color: #fff;
-            font-family: var(--font-body); font-size: 1rem; outline: none; transition: 0.3s;
-        }
+        .login-input-group input { width: 100%; padding: 15px 15px 15px 45px; background: var(--bg-input); border: 1px solid #333; border-radius: 12px; color: #fff; font-family: var(--font-body); font-size: 1rem; outline: none; transition: 0.3s; }
         .login-input-group input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-dim); }
 
-        .login-overlay-btn {
-            width: 100%; padding: 16px; background: var(--primary); color: #000;
-            border: none; border-radius: 12px; font-family: var(--font-head);
-            font-size: 1.2rem; font-weight: 700; cursor: pointer; transition: 0.3s;
-            display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 5px;
-        }
+        .login-overlay-btn { width: 100%; padding: 16px; background: var(--primary); color: #000; border: none; border-radius: 12px; font-family: var(--font-head); font-size: 1.2rem; font-weight: 700; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 5px; }
         .login-overlay-btn:hover { box-shadow: 0 0 30px var(--primary); transform: translateY(-2px); }
 
         .login-overlay-divider { display: flex; align-items: center; margin: 20px 0; color: #555; font-size: 0.9rem; }
         .login-overlay-divider::before, .login-overlay-divider::after { content: ''; flex: 1; height: 1px; background: #333; margin: 0 10px; }
 
-        .login-google-btn {
-            width: 100%; padding: 15px; background: #ffffff; color: #3c4043;
-            border: 1px solid #dadce0; border-radius: 12px;
-            font-family: var(--font-body); font-size: 1.1rem; font-weight: 600;
-            cursor: pointer; transition: 0.3s;
-            display: flex; align-items: center; justify-content: center; gap: 10px;
-        }
+        .login-google-btn { width: 100%; padding: 15px; background: #ffffff; color: #3c4043; border: 1px solid #dadce0; border-radius: 12px; font-family: var(--font-body); font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; }
         .login-google-btn:hover { background: #f8f9fa; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(255,255,255,0.1); }
         .google-icon { width: 20px; height: 20px; }
 
@@ -109,50 +88,26 @@
         .login-redirect-btn { width: 100%; padding: 15px; background: var(--primary); color: #000; border: none; border-radius: 8px; font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; cursor: pointer; margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s;}
         .login-redirect-btn:hover { box-shadow: 0 0 15px var(--primary-dim); }
 
-        .filter-bar {
-            padding: 12px 20px; background: var(--bg-card); border-bottom: 1px solid #333;
-            position: sticky; top: 70px; z-index: 90;
-            display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start;
-        }
-
+        .filter-bar { padding: 12px 20px; background: var(--bg-card); border-bottom: 1px solid #333; position: sticky; top: 70px; z-index: 90; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
         .dropdown-group { flex: 1; min-width: 120px; position: relative; }
-
-        .dropdown-main-btn {
-            width: 100%; padding: 12px 16px; background: var(--bg-input);
-            border: 2px solid #333; border-radius: 12px; color: var(--text-primary);
-            font-family: var(--font-head); font-size: 1.1rem; font-weight: 700;
-            cursor: pointer; transition: 0.3s;
-            display: flex; align-items: center; justify-content: space-between;
-            gap: 10px; text-align: left;
-        }
+        .dropdown-main-btn { width: 100%; padding: 12px 16px; background: var(--bg-input); border: 2px solid #333; border-radius: 12px; color: var(--text-primary); font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; }
         .dropdown-main-btn:hover { border-color: var(--text-muted); }
         .dropdown-main-btn .arrow { transition: transform 0.3s ease; font-size: 0.9rem; color: var(--text-muted); }
         .dropdown-main-btn.open .arrow { transform: rotate(180deg); }
-
         .dropdown-main-btn.active-ban { border-color: var(--danger); background: var(--danger-dim); color: var(--danger); }
         .dropdown-main-btn.active-noban { border-color: var(--primary); background: var(--primary-dim); color: var(--primary); }
         .dropdown-main-btn.active-category { border-color: var(--gold); background: var(--gold-dim); color: var(--gold); }
         .dropdown-main-btn.active-server { border-color: #00ccff; background: rgba(0, 204, 255, 0.1); color: #00ccff; }
 
-        .dropdown-menu {
-            display: none; position: absolute; top: calc(100% + 8px); left: 0; width: 100%;
-            background: var(--bg-card); border: 1px solid #333; border-radius: 12px;
-            padding: 8px; z-index: 100; box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-            max-height: 250px; overflow-y: auto; animation: dropDown 0.2s ease;
-        }
+        .dropdown-menu { display: none; position: absolute; top: calc(100% + 8px); left: 0; width: 100%; background: var(--bg-card); border: 1px solid #333; border-radius: 12px; padding: 8px; z-index: 100; box-shadow: 0 10px 30px rgba(0,0,0,0.8); max-height: 250px; overflow-y: auto; animation: dropDown 0.2s ease; }
         .dropdown-menu.open { display: block; }
         @keyframes dropDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
         .dropdown-menu::-webkit-scrollbar { width: 4px; }
         .dropdown-menu::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
 
-        .dropdown-item {
-            padding: 10px 14px; border-radius: 8px; color: var(--text-muted);
-            font-family: var(--font-body); font-size: 0.9rem; font-weight: 600;
-            cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 8px;
-        }
+        .dropdown-item { padding: 10px 14px; border-radius: 8px; color: var(--text-muted); font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 8px; }
         .dropdown-item:hover { background: var(--bg-input); color: var(--text-primary); }
         .dropdown-item.active { background: var(--primary-dim); color: var(--primary); }
-        .dropdown-item .flag { font-size: 1.1rem; }
         .dropdown-item .check { margin-left: auto; color: var(--primary); display: none; }
         .dropdown-item.active .check { display: inline; }
 
@@ -167,38 +122,27 @@
         .yt-banner { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
         .yt-card:hover .yt-banner { transform: scale(1.05); }
         
-        .ban-badge {
-            position: absolute; top: 10px; left: 10px; background: var(--danger); color: #fff;
-            padding: 5px 14px; border-radius: 5px; font-size: 0.8rem;
-            font-family: var(--font-head); font-weight: 700; text-transform: uppercase;
-            letter-spacing: 1px; box-shadow: 0 0 20px var(--danger-dim); z-index: 2;
-            animation: banPulse 2s infinite;
-        }
-        @keyframes banPulse {
-            0%, 100% { box-shadow: 0 0 10px var(--danger-dim); }
-            50% { box-shadow: 0 0 30px var(--danger); }
-        }
+        .ban-badge { position: absolute; top: 10px; left: 10px; background: var(--danger); color: #fff; padding: 5px 14px; border-radius: 5px; font-size: 0.8rem; font-family: var(--font-head); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 0 20px var(--danger-dim); z-index: 2; animation: banPulse 2s infinite; }
+        @keyframes banPulse { 0%, 100% { box-shadow: 0 0 10px var(--danger-dim); } 50% { box-shadow: 0 0 30px var(--danger); } }
 
-        .noban-badge {
-            position: absolute; top: 10px; left: 10px; background: var(--primary); color: #000;
-            padding: 5px 14px; border-radius: 5px; font-size: 0.8rem;
-            font-family: var(--font-head); font-weight: 700; text-transform: uppercase;
-            letter-spacing: 1px; box-shadow: 0 0 20px var(--primary-dim); z-index: 2;
-        }
+        .noban-badge { position: absolute; top: 10px; left: 10px; background: var(--primary); color: #000; padding: 5px 14px; border-radius: 5px; font-size: 0.8rem; font-family: var(--font-head); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 0 20px var(--primary-dim); z-index: 2; }
 
-        .server-badge {
-            position: absolute; bottom: 10px; right: 10px;
-            background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); color: #fff;
-            padding: 4px 12px; border-radius: 20px; font-size: 0.7rem;
-            font-family: var(--font-head); font-weight: 600; letter-spacing: 0.5px;
-            border: 1px solid rgba(255,255,255,0.1); z-index: 2;
+        .server-badge { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-family: var(--font-head); font-weight: 600; letter-spacing: 0.5px; border: 1px solid rgba(255,255,255,0.1); z-index: 2; }
+
+        /* কার্ড অ্যাকশন বাটন (এডিট/ডিলিট) */
+        .card-actions { position: absolute; top: 10px; right: 10px; display: flex; gap: 8px; z-index: 5; }
+        .card-act-btn {
+            width: 36px; height: 36px; border-radius: 10px; border: none;
+            display: inline-flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 0.9rem; transition: 0.25s;
+            background: rgba(0,0,0,0.7); color: #fff; backdrop-filter: blur(5px);
         }
+        .card-act-btn.edit:hover { background: var(--gold); color: #000; }
+        .card-act-btn.del:hover { background: var(--danger); color: #fff; }
 
         .yt-info { display: flex; gap: 15px; margin-top: 15px; align-items: flex-start; }
         .yt-text { flex: 1; }
         .yt-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 5px; color: var(--text-primary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        .yt-meta { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
-
         .yt-email-row { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--text-muted); font-weight: 500; margin-top: 3px; }
         .yt-email-row i { color: var(--primary); font-size: 0.8rem; }
         .yt-time-row { font-size: 0.78rem; color: #6b7280; margin-top: 3px; }
@@ -210,95 +154,38 @@
         .btn-load-more { background: var(--bg-input); border: 1px solid var(--primary); color: var(--primary); padding: 12px 30px; border-radius: 8px; font-family: var(--font-head); font-size: 1.1rem; cursor: pointer; transition: 0.3s; }
         .btn-load-more:hover { background: var(--primary-dim); box-shadow: 0 0 15px var(--primary-dim); }
 
-        .pass-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 2000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
-        .pass-modal { background: var(--bg-card); padding: 25px; border-radius: 15px; border: 1px solid var(--primary); text-align: center; width: 90%; max-width: 350px; box-shadow: 0 0 30px var(--primary-dim); }
-        .pass-modal h3 { color: var(--primary); font-family: var(--font-head); margin-bottom: 15px; }
-        .pass-modal input { width: 100%; background: var(--bg-input); border: 1px solid #333; color: #fff; padding: 12px; border-radius: 8px; margin-bottom: 20px; outline: none; font-size: 1rem; text-align: center; letter-spacing: 3px; }
-        .pass-modal input:focus { border-color: var(--primary); }
-        .pass-btns { display: flex; gap: 10px; }
-        .pass-btns button { flex: 1; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; }
-        .btn-cancel { background: #333; color: #fff; }
-        .btn-verify { background: var(--primary); color: #000; }
-        .btn-verify:hover { box-shadow: 0 0 15px var(--primary-dim); }
-
-        .local-toast { position: fixed; top: 80px; right: 20px; background: var(--bg-input); border-left: 4px solid var(--primary); padding: 15px 20px; border-radius: 8px; display: none; gap: 10px; align-items: center; color: #fff; z-index: 9999; box-shadow: 0 5px 15px rgba(0,0,0,0.5); font-weight: 500;}
-        
-        .spinner { display: none; }
-        .btn-loading .spinner { display: inline-block; animation: spin 1s linear infinite; }
-        .btn-loading .btn-text { display: none; }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-
-        .admin-panel-hidden { display: none !important; }
+        .local-toast { position: fixed; top: 80px; right: 20px; background: var(--bg-input); border-left: 4px solid var(--primary); padding: 15px 20px; border-radius: 8px; display: none; gap: 10px; align-items: center; color: #fff; z-index: 99999; box-shadow: 0 5px 15px rgba(0,0,0,0.5); font-weight: 500; }
 
         .fab-container { position: fixed; bottom: 30px; right: 30px; z-index: 999; }
-        .fab-btn {
-            width: 65px; height: 65px; border-radius: 50%;
-            background: var(--primary); color: #000; border: none;
-            font-size: 2rem; cursor: pointer;
-            box-shadow: 0 4px 20px rgba(0, 230, 184, 0.4);
-            transition: all 0.3s ease;
-            display: flex; align-items: center; justify-content: center;
-        }
+        .fab-btn { width: 65px; height: 65px; border-radius: 50%; background: var(--primary); color: #000; border: none; font-size: 2rem; cursor: pointer; box-shadow: 0 4px 20px rgba(0, 230, 184, 0.4); transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; }
         .fab-btn:hover { transform: scale(1.1); box-shadow: 0 4px 30px rgba(0, 230, 184, 0.6); }
         .fab-btn i { transition: transform 0.3s ease; }
         .fab-btn.open i { transform: rotate(45deg); }
 
-        .upload-modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px);
-            z-index: 10000; display: none; align-items: center; justify-content: center; padding: 20px;
-        }
+        .upload-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 20px; }
         .upload-modal-overlay.active { display: flex; }
-        .upload-modal-box {
-            background: var(--bg-card); border: 1px solid var(--primary);
-            border-radius: 20px; padding: 30px; max-width: 500px; width: 100%;
-            max-height: 90vh; overflow-y: auto;
-            box-shadow: 0 0 50px var(--primary-dim);
-            animation: fadeInUp 0.4s ease;
-        }
-        .upload-modal-box h2 {
-            color: var(--primary); font-family: var(--font-head); margin-bottom: 20px;
-            display: flex; align-items: center; gap: 10px;
-            border-bottom: 1px solid #333; padding-bottom: 15px; font-size: 1.3rem;
-        }
-        .upload-modal-box .close-modal-btn {
-            background: none; border: none; color: var(--text-muted);
-            font-size: 1.5rem; cursor: pointer; margin-left: auto; transition: 0.3s;
-        }
+        .upload-modal-box { background: var(--bg-card); border: 1px solid var(--primary); border-radius: 20px; padding: 30px; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 0 50px var(--primary-dim); animation: fadeInUp 0.4s ease; }
+        .upload-modal-box h2 { color: var(--primary); font-family: var(--font-head); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #333; padding-bottom: 15px; font-size: 1.3rem; }
+        .upload-modal-box .close-modal-btn { background: none; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer; margin-left: auto; transition: 0.3s; }
         .upload-modal-box .close-modal-btn:hover { color: var(--danger); }
 
         .upload-form-group { margin-bottom: 15px; }
         .upload-form-group label { display: block; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 5px; font-weight: 600; }
         .upload-form-group input,
         .upload-form-group select,
-        .upload-form-group textarea {
-            width: 100%; padding: 12px 15px; background: var(--bg-input);
-            border: 1px solid #333; border-radius: 10px; color: #fff;
-            font-family: var(--font-body); font-size: 1rem; outline: none; transition: 0.3s;
-        }
+        .upload-form-group textarea { width: 100%; padding: 12px 15px; background: var(--bg-input); border: 1px solid #333; border-radius: 10px; color: #fff; font-family: var(--font-body); font-size: 1rem; outline: none; transition: 0.3s; }
         .upload-form-group input:focus,
         .upload-form-group select:focus,
         .upload-form-group textarea:focus { border-color: var(--primary); }
 
         .ban-options { display: flex; gap: 15px; margin: 5px 0 10px 0; }
-        .ban-option-btn {
-            flex: 1; padding: 12px 10px; border-radius: 10px;
-            border: 2px solid #333; background: var(--bg-input);
-            color: var(--text-muted); font-family: var(--font-head);
-            font-size: 1rem; font-weight: 700; cursor: pointer;
-            transition: 0.3s; text-align: center;
-        }
+        .ban-option-btn { flex: 1; padding: 12px 10px; border-radius: 10px; border: 2px solid #333; background: var(--bg-input); color: var(--text-muted); font-family: var(--font-head); font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.3s; text-align: center; }
         .ban-option-btn:hover { border-color: var(--text-muted); }
         .ban-option-btn.active-no-ban { border-color: var(--primary); background: var(--primary-dim); color: var(--primary); box-shadow: 0 0 20px var(--primary-dim); }
         .ban-option-btn.active-ban { border-color: var(--danger); background: var(--danger-dim); color: var(--danger); box-shadow: 0 0 20px var(--danger-dim); }
 
         .server-options { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 5px 0 10px 0; }
-        .server-option-btn {
-            padding: 8px 5px; border-radius: 8px; border: 2px solid #333;
-            background: var(--bg-input); color: var(--text-muted);
-            font-family: var(--font-body); font-size: 0.8rem; font-weight: 600;
-            cursor: pointer; transition: 0.3s; text-align: center;
-        }
+        .server-option-btn { padding: 8px 5px; border-radius: 8px; border: 2px solid #333; background: var(--bg-input); color: var(--text-muted); font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: 0.3s; text-align: center; }
         .server-option-btn:hover { border-color: var(--text-muted); }
         .server-option-btn.active-server { border-color: var(--primary); background: var(--primary-dim); color: var(--primary); }
         .server-other-box { display: none; margin-top: 10px; }
@@ -306,11 +193,7 @@
 
         .custom-file-upload { display: flex; gap: 10px; align-items: center; }
         .custom-file-upload input[type="file"] { display: none; }
-        .custom-file-label {
-            flex: 1; padding: 12px 15px; background: var(--bg-input);
-            border: 1px solid #333; border-radius: 10px; color: var(--text-muted);
-            cursor: pointer; text-align: center; transition: 0.3s; font-size: 0.9rem;
-        }
+        .custom-file-label { flex: 1; padding: 12px 15px; background: var(--bg-input); border: 1px solid #333; border-radius: 10px; color: var(--text-muted); cursor: pointer; text-align: center; transition: 0.3s; font-size: 0.9rem; }
         .custom-file-label:hover { border-color: var(--primary); }
         .custom-file-label.has-image { border-color: var(--primary); color: var(--primary); }
         .upload-preview-img { width: 60px; height: 60px; border-radius: 10px; object-fit: cover; border: 1px solid var(--primary); display: none; }
@@ -320,12 +203,7 @@
         .other-game-box.show { display: block; }
 
         .contact-type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 5px 0 10px 0; }
-        .contact-type-btn {
-            padding: 10px; border-radius: 8px; border: 2px solid #333;
-            background: var(--bg-input); color: var(--text-muted);
-            font-family: var(--font-body); font-size: 0.9rem; font-weight: 600;
-            cursor: pointer; transition: 0.3s; text-align: center;
-        }
+        .contact-type-btn { padding: 10px; border-radius: 8px; border: 2px solid #333; background: var(--bg-input); color: var(--text-muted); font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: 0.3s; text-align: center; }
         .contact-type-btn:hover { border-color: var(--text-muted); }
         .contact-type-btn.active-contact { border-color: var(--primary); background: var(--primary-dim); color: var(--primary); }
 
@@ -333,38 +211,99 @@
         .contact-input-group .upload-form-group { margin-bottom: 0; }
         @media (max-width: 480px) { .contact-input-group { grid-template-columns: 1fr; } }
 
-        /* NEW: Others dynamic fields */
-        .others-builder { display: flex; flex-direction: column; gap: 10px; }
-        .other-builder-row { display: flex; gap: 8px; align-items: center; }
-        .other-builder-row input {
-            flex: 1; padding: 11px 12px; background: var(--bg-input);
-            border: 1px solid #333; border-radius: 10px; color: #fff;
-            font-family: var(--font-body); font-size: 0.9rem; outline: none;
+        .upload-btn-submit { width: 100%; padding: 15px; background: var(--primary); color: #000; border: none; border-radius: 12px; font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        .upload-btn-submit:hover { box-shadow: 0 0 20px var(--primary-dim); transform: translateY(-2px); }
+
+        /* ====== Others চিপ তালিকা + +Others বাটন ====== */
+        .others-section { margin-bottom: 15px; }
+        .others-chips { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+        .other-chip {
+            display: flex; align-items: center; justify-content: space-between;
+            background: var(--bg-input); border: 1px solid #2a2f3d;
+            border-radius: 10px; padding: 10px 12px; gap: 10px;
         }
-        .other-builder-row input:focus { border-color: var(--primary); }
-        .other-builder-row input.key-input { flex: 0 0 38%; }
-        .other-remove-btn {
+        .other-chip-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .other-chip-key { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+        .other-chip-val { font-size: 0.92rem; color: #fff; font-weight: 600; word-break: break-word; }
+        .other-chip-remove {
             background: var(--danger-dim); border: 1px solid var(--danger);
-            color: var(--danger); width: 40px; height: 40px; border-radius: 10px;
+            color: var(--danger); width: 34px; height: 34px; border-radius: 8px;
             cursor: pointer; flex-shrink: 0; transition: 0.25s;
         }
-        .other-remove-btn:hover { background: var(--danger); color: #fff; }
+        .other-chip-remove:hover { background: var(--danger); color: #fff; }
+
         .add-other-btn {
-            background: var(--bg-input); border: 1px dashed var(--primary);
-            color: var(--primary); padding: 11px; border-radius: 10px;
-            font-family: var(--font-head); font-weight: 700; font-size: 0.95rem;
-            cursor: pointer; transition: 0.25s; margin-top: 8px;
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; padding: 13px; background: transparent;
+            border: 2px dashed var(--primary); color: var(--primary);
+            border-radius: 12px; font-family: var(--font-head);
+            font-size: 1.05rem; font-weight: 700; cursor: pointer;
+            transition: 0.25s; display: flex; align-items: center; justify-content: center; gap: 8px;
         }
         .add-other-btn:hover { background: var(--primary-dim); }
 
-        .upload-btn-submit {
-            width: 100%; padding: 15px; background: var(--primary); color: #000;
-            border: none; border-radius: 12px; font-family: var(--font-head);
-            font-size: 1.1rem; font-weight: 700; cursor: pointer;
-            transition: 0.3s; margin-top: 10px;
+        /* ====== Others ট্যাব/মোডাল ====== */
+        .others-tab-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.88);
+            backdrop-filter: blur(6px); z-index: 20000;
+            display: none; align-items: center; justify-content: center; padding: 16px;
         }
-        .upload-btn-submit:hover { box-shadow: 0 0 20px var(--primary-dim); transform: translateY(-2px); }
+        .others-tab-overlay.active { display: flex; }
+        .others-tab-box {
+            background: var(--bg-card); border: 1px solid var(--primary);
+            border-radius: 18px; width: 100%; max-width: 680px;
+            max-height: 88vh; display: flex; flex-direction: column;
+            overflow: hidden; box-shadow: 0 0 50px var(--primary-dim);
+            animation: fadeInUp 0.3s ease;
+        }
+        .others-tab-header {
+            display: flex; align-items: center; gap: 10px;
+            padding: 16px 20px; border-bottom: 1px solid #263043;
+            color: var(--primary); font-family: var(--font-head);
+            font-size: 1.15rem; font-weight: 700;
+        }
+        .others-tab-header button {
+            margin-left: auto; background: none; border: none;
+            color: var(--text-muted); font-size: 1.4rem; cursor: pointer;
+        }
+        .others-tab-body { display: flex; flex: 1; min-height: 0; }
+        .others-side-menu {
+            width: 190px; flex-shrink: 0; border-right: 1px solid #263043;
+            overflow-y: auto; padding: 10px; background: rgba(0,0,0,0.25);
+        }
+        .others-side-menu::-webkit-scrollbar { width: 4px; }
+        .others-side-menu::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+        .side-type-btn {
+            width: 100%; text-align: left; padding: 10px 12px;
+            background: transparent; border: none; border-radius: 8px;
+            color: var(--text-muted); font-family: var(--font-body);
+            font-size: 0.88rem; font-weight: 600; cursor: pointer;
+            display: flex; align-items: center; gap: 8px; transition: 0.2s;
+        }
+        .side-type-btn:hover { background: var(--bg-input); color: #fff; }
+        .side-type-btn.active { background: var(--primary-dim); color: var(--primary); }
+        .others-tab-content { flex: 1; padding: 18px; overflow-y: auto; }
+        .others-tab-content label { display: block; color: var(--text-muted); font-size: 0.82rem; margin-bottom: 6px; font-weight: 600; }
+        .others-tab-content input {
+            width: 100%; padding: 12px 14px; background: var(--bg-input);
+            border: 1px solid #333; border-radius: 10px; color: #fff;
+            font-family: var(--font-body); font-size: 1rem; outline: none;
+            margin-bottom: 14px;
+        }
+        .others-tab-content input:focus { border-color: var(--primary); }
+        .others-add-confirm {
+            width: 100%; padding: 14px; background: var(--primary);
+            color: #000; border: none; border-radius: 10px;
+            font-family: var(--font-head); font-size: 1rem; font-weight: 700;
+            cursor: pointer; transition: 0.25s;
+        }
+        .others-add-confirm:hover { box-shadow: 0 0 20px var(--primary-dim); }
+        .selected-type-hint { font-size: 0.78rem; color: var(--primary); margin-bottom: 10px; }
+
+        @media (max-width: 540px) {
+            .others-tab-body { flex-direction: column; }
+            .others-side-menu { width: 100%; border-right: none; border-bottom: 1px solid #263043; display: flex; gap: 6px; overflow-x: auto; padding: 10px; }
+            .side-type-btn { white-space: nowrap; width: auto; }
+        }
     </style>
 </head>
 <body>
@@ -479,15 +418,14 @@
             </button>
         </div>
 
+        <!-- সাইডবার (Free Admin Panel ও Post Details বাদ) -->
         <div class="overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
         <aside class="sidebar" id="sidebar">
             <i class="fas fa-times close-btn" onclick="toggleSidebar()"></i>
             <div class="sidebar-logo">ACCOUNT SAVING</div>
             <div class="sidebar-menu">
                 <a onclick="window.location.href='index.html'"><i class="fas fa-home"></i> Home</a>
-                <a onclick="window.location.href='free-admin.html'"><i class="fas fa-user-shield"></i> Free Admin Panel</a>
                 <a onclick="window.location.href='feedback.html'"><i class="fas fa-comments"></i> Community Feedback</a>
-                <a onclick="window.location.href='details.html'"><i class="fas fa-info-circle"></i> Post Details</a>
             </div>
             <button class="login-redirect-btn" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> LOGOUT</button>
         </aside>
@@ -498,10 +436,11 @@
             </button>
         </div>
 
+        <!-- আপলোড/এডিট মোডাল -->
         <div class="upload-modal-overlay" id="uploadModalOverlay">
             <div class="upload-modal-box">
                 <h2>
-                    <i class="fas fa-cloud-upload-alt"></i> Upload New Post
+                    <i class="fas fa-cloud-upload-alt"></i> <span id="modalTitle">Upload New Post</span>
                     <button class="close-modal-btn" onclick="closeUploadModal()"><i class="fas fa-times"></i></button>
                 </h2>
 
@@ -579,17 +518,11 @@
                     <input type="email" id="postRecoveryEmail" placeholder="Optional">
                 </div>
 
-                <!-- NEW: Others dynamic -->
-                <div class="upload-form-group">
-                    <label>Others (Extra Passwords / Codes / Emails / Phone)</label>
-                    <div class="others-builder" id="othersBuilder">
-                        <div class="other-builder-row">
-                            <input type="text" class="key-input" placeholder="Label (optional)">
-                            <input type="text" class="val-input" placeholder="Value">
-                            <button class="other-remove-btn" onclick="removeOtherRow(this)" title="Remove"><i class="fas fa-times"></i></button>
-                        </div>
-                    </div>
-                    <button class="add-other-btn" onclick="addOtherRow()"><i class="fas fa-plus"></i> Add Another</button>
+                <!-- নতুন Others সেকশন -->
+                <div class="others-section">
+                    <label style="display:block; color:var(--text-muted); font-size:0.85rem; margin-bottom:8px; font-weight:600;">Others (Extra Passwords / Codes / Emails / Phone / Social)</label>
+                    <div class="others-chips" id="othersChips"></div>
+                    <button class="add-other-btn" onclick="openOthersTab()"><i class="fas fa-plus"></i> Others</button>
                 </div>
 
                 <div class="upload-form-group">
@@ -605,6 +538,27 @@
                     <span class="btn-text"><i class="fas fa-check"></i> SUBMIT POST</span>
                     <span class="spinner"><i class="fas fa-circle-notch fa-spin"></i></span>
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Others ট্যাব/মোডাল -->
+    <div class="others-tab-overlay" id="othersTabOverlay">
+        <div class="others-tab-box">
+            <div class="others-tab-header">
+                <i class="fas fa-folder-plus"></i> Add Others
+                <button onclick="closeOthersTab()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="others-tab-body">
+                <div class="others-side-menu" id="othersSideMenu"></div>
+                <div class="others-tab-content">
+                    <div class="selected-type-hint" id="selectedTypeHint">Selected: —</div>
+                    <label>Name / Label</label>
+                    <input type="text" id="otherLabelInput" placeholder="Auto name">
+                    <label>Value</label>
+                    <input type="text" id="otherValueInput" placeholder="Enter value">
+                    <button class="others-add-confirm" onclick="confirmAddOther()"><i class="fas fa-plus"></i> Add to Post</button>
+                </div>
             </div>
         </div>
     </div>
@@ -630,6 +584,7 @@
         const DB_PATH = "MVX_VIP_SERVER_V5";
 
         let currentUser = null;
+        let isAdmin = false;
         let allPosts = [];
         let filteredPosts = [];
         let displayLimit = 10;
@@ -639,6 +594,30 @@
         let currentFilters = { ban: 'all', category: 'all', server: 'all' };
         let searchQuery = '';
         let selectedImageBase64 = '';
+        let editingPostId = null;
+
+        // Others builder state
+        let currentOthers = []; // [{ key, value }]
+        let selectedOtherType = null;
+        let otherTypeCounters = {};
+
+        const OTHER_TYPES = [
+            { id: 'password', label: 'Password', icon: 'fa-key' },
+            { id: 'phone', label: 'Phone Number', icon: 'fa-phone' },
+            { id: 'pin', label: 'Pin Code', icon: 'fa-lock' },
+            { id: 'email', label: 'Email', icon: 'fa-envelope' },
+            { id: 'recovery_email', label: 'Recovery Email', icon: 'fa-envelope-open-text' },
+            { id: 'recovery_phone', label: 'Recovery Phone', icon: 'fa-phone-volume' },
+            { id: 'facebook', label: 'Facebook', icon: 'fa-facebook' },
+            { id: 'gmail', label: 'Gmail', icon: 'fa-google' },
+            { id: 'twitter', label: 'Twitter', icon: 'fa-twitter' },
+            { id: 'youtube', label: 'YouTube Channel', icon: 'fa-youtube' },
+            { id: 'fb_page', label: 'Facebook Page', icon: 'fa-flag' },
+            { id: 'tiktok', label: 'TikTok ID', icon: 'fa-tiktok' },
+            { id: 'game_id', label: 'Game ID', icon: 'fa-gamepad' },
+            { id: 'code', label: 'Code', icon: 'fa-hashtag' },
+            { id: 'custom', label: 'Custom', icon: 'fa-pen' }
+        ];
 
         auth.onAuthStateChanged((user) => {
             if (user) {
@@ -648,6 +627,7 @@
                 checkAdminAndLoad();
             } else {
                 currentUser = null;
+                isAdmin = false;
                 document.getElementById('loginOverlay').classList.remove('hidden');
                 document.getElementById('mainContent').style.display = 'none';
                 const em = document.getElementById('loginEmailOverlay');
@@ -662,22 +642,16 @@
             const password = document.getElementById('loginPasswordOverlay').value;
             const errBox = document.getElementById('loginErrorOverlay');
             const btn = document.getElementById('loginBtnOverlay');
-
             errBox.style.display = 'none';
             if (!email || !password) {
                 errBox.textContent = 'Please enter email and password.';
                 errBox.style.display = 'block';
                 return;
             }
-
             btn.disabled = true;
             btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> LOGGING IN...';
-
             auth.signInWithEmailAndPassword(email, password)
-                .then(() => {
-                    btn.disabled = false;
-                    btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> SECURE LOGIN';
-                })
+                .then(() => { btn.disabled = false; btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> SECURE LOGIN'; })
                 .catch(() => {
                     btn.disabled = false;
                     btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> SECURE LOGIN';
@@ -699,12 +673,18 @@
 
         function checkAdminAndLoad() {
             db.ref('registered_users/' + currentUser.uid).once('value').then(snap => {
-                let isAdmin = false;
+                isAdmin = false;
                 if (snap.exists() && snap.val().isAdmin === true) isAdmin = true;
                 if (currentUser.email === "sktausif771@gmail.com") isAdmin = true;
                 document.getElementById('fabContainer').style.display = isAdmin ? 'block' : 'none';
+                renderPosts();
             });
             loadPosts();
+        }
+
+        function canManage(post) {
+            if (!currentUser || !post) return false;
+            return isAdmin || post.creatorUid === currentUser.uid;
         }
 
         function toggleSidebar() {
@@ -746,9 +726,7 @@
             db.ref(DB_PATH).on('value', (snap) => {
                 allPosts = [];
                 if (snap.exists()) {
-                    snap.forEach(child => {
-                        allPosts.push({ id: child.key, ...child.val() });
-                    });
+                    snap.forEach(child => { allPosts.push({ id: child.key, ...child.val() }); });
                     allPosts.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
                 }
                 applyFilters();
@@ -788,16 +766,19 @@
             return Math.floor(mo / 12) + ' years ago';
         }
 
+        function escapeHtml(s) {
+            if (s === null || s === undefined) return '';
+            return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+
         function renderPosts() {
             const container = document.getElementById('feedContainer');
             container.innerHTML = '';
-
             if (filteredPosts.length === 0) {
                 container.innerHTML = `<div class="empty-state"><i class="fas fa-inbox"></i><p>No posts found.</p></div>`;
                 document.getElementById('loadMoreContainer').style.display = 'none';
                 return;
             }
-
             const slice = filteredPosts.slice(0, displayLimit);
             slice.forEach(post => {
                 const img = post.imageUrl || 'https://via.placeholder.com/800x450/1a1f2c/00e6b8?text=NO+IMAGE';
@@ -809,65 +790,248 @@
                 const email = post.email || 'N/A';
                 const ago = timeAgo(post.timestamp);
 
+                const manage = canManage(post);
+                const actions = manage ? `
+                    <div class="card-actions" onclick="event.stopPropagation()">
+                        <button class="card-act-btn edit" onclick="editPost('${post.id}')" title="Edit"><i class="fas fa-pen"></i></button>
+                        <button class="card-act-btn del" onclick="deletePost('${post.id}')" title="Delete"><i class="fas fa-trash"></i></button>
+                    </div>` : '';
+
                 const card = document.createElement('div');
                 card.className = 'yt-card';
                 card.onclick = () => window.location.href = 'details.html?id=' + post.id;
                 card.innerHTML = `
                     <div class="yt-banner-wrapper">
                         ${banBadge}
+                        ${actions}
                         <img src="${img}" class="yt-banner" alt="banner">
-                        <span class="server-badge"><i class="fas fa-globe"></i> ${server}</span>
+                        <span class="server-badge"><i class="fas fa-globe"></i> ${escapeHtml(server)}</span>
                     </div>
                     <div class="yt-info">
                         <div class="yt-text">
-                            <div class="yt-title">${title}</div>
-                            <div class="yt-email-row"><i class="fas fa-envelope"></i> ${email}</div>
+                            <div class="yt-title">${escapeHtml(title)}</div>
+                            <div class="yt-email-row"><i class="fas fa-envelope"></i> ${escapeHtml(email)}</div>
                             <div class="yt-time-row"><i class="far fa-clock"></i> ${ago}</div>
                         </div>
                     </div>
                 `;
                 container.appendChild(card);
             });
-
             const loadMore = document.getElementById('loadMoreContainer');
             loadMore.style.display = filteredPosts.length > displayLimit ? 'block' : 'none';
         }
 
         function loadMorePosts() { displayLimit += 10; renderPosts(); }
 
-        function openUploadModal() {
-            document.getElementById('uploadModalOverlay').classList.add('active');
-            // Reset others builder to one empty row
-            const builder = document.getElementById('othersBuilder');
-            builder.innerHTML = `
-                <div class="other-builder-row">
-                    <input type="text" class="key-input" placeholder="Label (optional)">
-                    <input type="text" class="val-input" placeholder="Value">
-                    <button class="other-remove-btn" onclick="removeOtherRow(this)" title="Remove"><i class="fas fa-times"></i></button>
-                </div>
-            `;
+        function deletePost(id) {
+            if (!confirm('Delete this post? This cannot be undone.')) return;
+            db.ref(`${DB_PATH}/${id}`).remove().then(() => {
+                showToast('Post deleted');
+            }).catch(err => alert('Error: ' + err.message));
         }
-        function closeUploadModal() { document.getElementById('uploadModalOverlay').classList.remove('active'); }
 
-        function addOtherRow() {
-            const builder = document.getElementById('othersBuilder');
-            const row = document.createElement('div');
-            row.className = 'other-builder-row';
-            row.innerHTML = `
-                <input type="text" class="key-input" placeholder="Label (optional)">
-                <input type="text" class="val-input" placeholder="Value">
-                <button class="other-remove-btn" onclick="removeOtherRow(this)" title="Remove"><i class="fas fa-times"></i></button>
-            `;
-            builder.appendChild(row);
+        // ============ Others ট্যাব লজিক ============
+        function renderOthersSideMenu() {
+            const menu = document.getElementById('othersSideMenu');
+            menu.innerHTML = OTHER_TYPES.map(t => `
+                <button class="side-type-btn ${selectedOtherType === t.id ? 'active' : ''}" onclick="selectOtherType('${t.id}')">
+                    <i class="fas ${t.icon}"></i> ${t.label}
+                </button>
+            `).join('');
         }
-        function removeOtherRow(btn) {
-            const builder = document.getElementById('othersBuilder');
-            if (builder.querySelectorAll('.other-builder-row').length <= 1) {
-                const row = btn.closest('.other-builder-row');
-                row.querySelectorAll('input').forEach(i => i.value = '');
+
+        function selectOtherType(typeId) {
+            selectedOtherType = typeId;
+            renderOthersSideMenu();
+            const t = OTHER_TYPES.find(x => x.id === typeId);
+            const hint = document.getElementById('selectedTypeHint');
+            hint.textContent = 'Selected: ' + (t ? t.label : '—');
+            const labelInput = document.getElementById('otherLabelInput');
+            const nextNum = (otherTypeCounters[typeId] || 0) + 1;
+            if (typeId === 'custom') {
+                labelInput.value = '';
+                labelInput.placeholder = 'Enter custom name';
+            } else {
+                labelInput.value = `${t ? t.label : 'Other'} ${nextNum}`;
+            }
+            document.getElementById('otherValueInput').value = '';
+            document.getElementById('otherValueInput').focus();
+        }
+
+        function openOthersTab() {
+            selectedOtherType = null;
+            otherTypeCounters = {};
+            currentOthers.forEach(o => {
+                // kasar counter berdasarkan label prefix
+                const t = OTHER_TYPES.find(x => x.label.toLowerCase() === (o.key || '').toLowerCase().replace(/\s\d+$/, ''));
+                if (t) {
+                    const m = (o.key || '').match(/(\d+)$/);
+                    if (m) otherTypeCounters[t.id] = Math.max(otherTypeCounters[t.id] || 0, parseInt(m[1]));
+                }
+            });
+            renderOthersSideMenu();
+            document.getElementById('selectedTypeHint').textContent = 'Selected: —';
+            document.getElementById('otherLabelInput').value = '';
+            document.getElementById('otherLabelInput').placeholder = 'Auto name';
+            document.getElementById('otherValueInput').value = '';
+            document.getElementById('othersTabOverlay').classList.add('active');
+        }
+        function closeOthersTab() {
+            document.getElementById('othersTabOverlay').classList.remove('active');
+        }
+
+        function confirmAddOther() {
+            const val = document.getElementById('otherValueInput').value.trim();
+            if (!val) { showToast('Enter a value', 'error'); return; }
+            if (!selectedOtherType) { showToast('Select a type first', 'error'); return; }
+            const typeObj = OTHER_TYPES.find(x => x.id === selectedOtherType);
+            let label = document.getElementById('otherLabelInput').value.trim();
+            if (!label) {
+                const num = (otherTypeCounters[selectedOtherType] || 0) + 1;
+                label = typeObj ? `${typeObj.label} ${num}` : `Others ${num}`;
+            }
+            currentOthers.push({ key: label, value: val });
+            // update counter
+            const m = label.match(/(\d+)$/);
+            if (m) otherTypeCounters[selectedOtherType] = Math.max(otherTypeCounters[selectedOtherType] || 0, parseInt(m[1]));
+            else otherTypeCounters[selectedOtherType] = (otherTypeCounters[selectedOtherType] || 0) + 1;
+            renderOthersChips();
+            closeOthersTab();
+            showToast('Added: ' + label);
+        }
+
+        function renderOthersChips() {
+            const box = document.getElementById('othersChips');
+            if (currentOthers.length === 0) {
+                box.innerHTML = `<div style="color:var(--text-muted); font-size:0.85rem; padding:4px 0;">No extra items yet.</div>`;
                 return;
             }
-            btn.closest('.other-builder-row').remove();
+            box.innerHTML = currentOthers.map((o, i) => `
+                <div class="other-chip">
+                    <div class="other-chip-left">
+                        <span class="other-chip-key">${escapeHtml(o.key)}</span>
+                        <span class="other-chip-val">${escapeHtml(o.value)}</span>
+                    </div>
+                    <button class="other-chip-remove" onclick="removeOtherItem(${i})" title="Remove"><i class="fas fa-times"></i></button>
+                </div>
+            `).join('');
+        }
+
+        function removeOtherItem(i) {
+            currentOthers.splice(i, 1);
+            renderOthersChips();
+        }
+
+        // ============ আপলোড / এডিট মোডাল ============
+        function openUploadModal() {
+            editingPostId = null;
+            document.getElementById('modalTitle').innerText = 'Upload New Post';
+            resetForm();
+            document.getElementById('uploadModalOverlay').classList.add('active');
+        }
+
+        function resetForm() {
+            document.getElementById('postTitle').value = '';
+            document.getElementById('postCategory').value = 'Free Fire';
+            document.getElementById('otherGameName').value = '';
+            document.getElementById('otherGameBox').classList.remove('show');
+            document.getElementById('postEmail').value = '';
+            document.getElementById('postMainContact').value = '';
+            document.getElementById('postRecoveryPhone').value = '';
+            document.getElementById('postRecoveryEmail').value = '';
+            document.getElementById('serverOtherName').value = '';
+            document.getElementById('serverOtherBox').classList.remove('show');
+            selectedServer = 'Bangladesh';
+            selectedBanStatus = false;
+            selectedContactType = 'facebook';
+            selectedImageBase64 = '';
+            currentOthers = [];
+            otherTypeCounters = {};
+
+            document.querySelectorAll('.server-option-btn').forEach((b, i) => b.classList.toggle('active-server', i === 0));
+            document.getElementById('noBanBtn').classList.add('active-no-ban');
+            document.getElementById('banBtn').classList.remove('active-ban');
+            document.querySelectorAll('.contact-type-btn').forEach((b, i) => b.classList.toggle('active-contact', i === 0));
+
+            document.getElementById('imagePreview').classList.remove('show');
+            document.getElementById('imagePreview').src = '';
+            document.getElementById('fileLabel').classList.remove('has-image');
+            document.getElementById('fileLabel').innerText = 'Choose Image';
+            document.getElementById('postImage').value = '';
+            renderOthersChips();
+        }
+
+        function closeUploadModal() {
+            document.getElementById('uploadModalOverlay').classList.remove('active');
+            editingPostId = null;
+        }
+
+        function editPost(id) {
+            const post = allPosts.find(p => p.id === id);
+            if (!post) return;
+            editingPostId = id;
+            document.getElementById('modalTitle').innerText = 'Edit Post';
+            resetForm();
+
+            document.getElementById('postTitle').value = post.title || '';
+            const cat = post.gameCategory || 'Free Fire';
+            const isStandard = ['Free Fire','PUBG','Blood Strike'].includes(cat);
+            document.getElementById('postCategory').value = isStandard ? cat : 'Other';
+            document.getElementById('otherGameBox').classList.toggle('show', !isStandard);
+            document.getElementById('otherGameName').value = isStandard ? '' : cat;
+
+            const srv = post.server || 'Bangladesh';
+            const stdServers = ['Bangladesh','India','Nepal','Pakistan','Singapore'];
+            if (stdServers.includes(srv)) {
+                selectedServer = srv;
+                document.getElementById('serverOtherBox').classList.remove('show');
+                document.querySelectorAll('.server-option-btn').forEach(b => {
+                    b.classList.toggle('active-server', b.innerText.includes(srv));
+                });
+            } else {
+                selectedServer = 'Other';
+                document.querySelectorAll('.server-option-btn').forEach(b => {
+                    b.classList.toggle('active-server', b.innerText.includes('Other'));
+                });
+                document.getElementById('serverOtherBox').classList.add('show');
+                document.getElementById('serverOtherName').value = srv;
+            }
+
+            selectedBanStatus = post.isBanned === true;
+            document.getElementById('noBanBtn').classList.toggle('active-no-ban', !selectedBanStatus);
+            document.getElementById('banBtn').classList.toggle('active-ban', selectedBanStatus);
+
+            document.getElementById('postEmail').value = post.email || '';
+            document.getElementById('postMainContact').value = post.mainContact || post.contactValue || '';
+            document.getElementById('postRecoveryPhone').value = post.recoveryPhone || '';
+            document.getElementById('postRecoveryEmail').value = post.recoveryEmail || '';
+
+            selectedContactType = post.contactType || 'facebook';
+            document.querySelectorAll('.contact-type-btn').forEach(b => {
+                b.classList.toggle('active-contact', b.innerText.toLowerCase().includes(selectedContactType));
+            });
+
+            selectedImageBase64 = post.imageUrl || '';
+            if (selectedImageBase64) {
+                document.getElementById('imagePreview').src = selectedImageBase64;
+                document.getElementById('imagePreview').classList.add('show');
+                document.getElementById('fileLabel').classList.add('has-image');
+                document.getElementById('fileLabel').innerText = 'Image Selected';
+            }
+
+            // পুরনো others লোড
+            currentOthers = [];
+            if (post.others && typeof post.others === 'object') {
+                Object.values(post.others).forEach(o => {
+                    if (o && o.value) currentOthers.push({ key: o.key || 'Others', value: o.value });
+                });
+            }
+            // পুরনো recovery ইত্যাদি others-এ যোগ (দৃশ্যমান রাখতে)
+            if (post.recoveryPhone) currentOthers.push({ key: 'Recovery Phone', value: post.recoveryPhone });
+            if (post.recoveryEmail) currentOthers.push({ key: 'Recovery Email', value: post.recoveryEmail });
+            renderOthersChips();
+
+            document.getElementById('uploadModalOverlay').classList.add('active');
         }
 
         function handleCategoryChange() {
@@ -925,16 +1089,10 @@
             if (category === 'Other' && !otherGame) { alert('Other game name required'); return; }
             if (!serverName) { alert('Server required'); return; }
 
-            // Collect Others
-            const others = {};
-            let otherCounter = 0;
-            document.querySelectorAll('#othersBuilder .other-builder-row').forEach(row => {
-                const keyInput = row.querySelector('.key-input').value.trim();
-                const valInput = row.querySelector('.val-input').value.trim();
-                if (!valInput) return;
-                otherCounter++;
-                const finalKey = keyInput || ('Others ' + otherCounter);
-                others['o' + Date.now() + '_' + otherCounter] = { key: finalKey, value: valInput };
+            // others map
+            const othersMap = {};
+            currentOthers.forEach((o, i) => {
+                othersMap['o' + Date.now() + '_' + i] = { key: o.key, value: o.value };
             });
 
             const btn = document.getElementById('submitPostBtn');
@@ -952,23 +1110,40 @@
                 contactValue: mainContact,
                 recoveryPhone: recoveryPhone,
                 recoveryEmail: recoveryEmail,
-                others: others,
+                others: othersMap,
                 imageUrl: selectedImageBase64,
-                timestamp: Date.now(),
-                creatorUid: currentUser.uid,
-                creatorEmail: currentUser.email
+                creatorUid: editingPostId ? (allPosts.find(p => p.id === editingPostId)?.creatorUid || currentUser.uid) : currentUser.uid,
+                creatorEmail: editingPostId ? (allPosts.find(p => p.id === editingPostId)?.creatorEmail || currentUser.email) : currentUser.email
             };
 
-            db.ref(DB_PATH).push(postData).then(() => {
+            let promise;
+            if (editingPostId) {
+                promise = db.ref(`${DB_PATH}/${editingPostId}`).update(postData);
+            } else {
+                postData.timestamp = Date.now();
+                promise = db.ref(DB_PATH).push(postData);
+            }
+
+            promise.then(() => {
                 btn.classList.remove('btn-loading');
                 btn.disabled = false;
                 closeUploadModal();
-                alert('Post uploaded!');
+                showToast(editingPostId ? 'Post updated' : 'Post uploaded');
             }).catch(err => {
                 btn.classList.remove('btn-loading');
                 btn.disabled = false;
                 alert('Error: ' + err.message);
             });
+        }
+
+        // Toast
+        function showToast(msg, type = 'success') {
+            const t = document.getElementById('localToast');
+            t.style.borderLeftColor = type === 'error' ? 'var(--danger)' : 'var(--primary)';
+            document.getElementById('localToastMsg').innerText = msg;
+            t.style.display = 'flex';
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2200);
         }
     </script>
 </body>
